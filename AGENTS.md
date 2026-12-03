@@ -27,7 +27,7 @@ Ask the user before installing anything on their machine. Never type passwords o
 
 - Bug: open an issue with the «Bug / Ошибка» template — what happened, steps, Skazal and Windows versions: https://github.com/shmudivel1-hue/skazal/issues/new/choose
 - Idea: open an «Idea / Идея» issue or a thread in Discussions → Ideas: https://github.com/shmudivel1-hue/skazal/discussions
-- Quick question, or you can't use GitHub / can't open a PR: write to Telegram https://t.me/shmudivel — describe the problem or paste your proposed change.
+- Quick question, or you can't use GitHub / can't open a PR: write to the support bot in Telegram https://t.me/skazal_support_bot (text or voice) — describe the problem or paste your proposed change.
 - Security problems: do not open a public issue — see [SECURITY.md](SECURITY.md).
 - Agents are welcome to file well-described issues and ideas on behalf of their users. Include what the user was trying to do and what they expected. Do not include personal data or recordings without the user's consent.
 
