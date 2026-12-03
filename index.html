@@ -18,7 +18,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:7
 .logo i:after{content:"";width:8px;height:14px;border-radius:4px;background:#fff}
 .links{display:flex;gap:26px;font-weight:700;font-size:15px}
 .links a{color:var(--mute)}
-.navr{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.navr{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:700;font-size:14px}
 .name{background:var(--y);border-radius:99px;padding:3px 12px;font-size:13px;transform:rotate(-3deg)}
 .lang{background:#fff;border:2px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--mute)}
 .lang b{color:var(--ink)}
@@ -130,13 +130,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 section{padding-top:72px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.typed span{max-width:none}.pill,.bubble{visibility:visible;opacity:1}}
-</style>
+.ico{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:99px;border:2px solid var(--line);background:#fff;color:#2b2118}.ico:hover{background:#2b2118;color:#fff8e6}</style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#"><img src="icon.svg" alt="" width="34" height="34" style="border-radius:9px">Сказал</a>
 <div class="links"><a href="#how">Как это работает</a><a href="#install">Установка</a><a href="#roadmap">Планы</a><a href="#faq">Вопросы</a></div>
-<div class="navr"><span class="lang"><b>RU</b> · <a href="en.html">EN</a></span></div>
+<div class="navr"><a class="ico" href="https://t.me/shmudivel" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Написать в Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg></a><a class="ico" href="https://github.com/shmudivel1-hue/skazal" target="_blank" rel="noopener" aria-label="Код на GitHub" title="Код на GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a><span class="lang"><b>RU</b> · <a href="en.html">EN</a></span></div>
 </div></nav>
 
 <div class="wrap">
