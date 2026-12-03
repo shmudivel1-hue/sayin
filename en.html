@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skazal — talk instead of typing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6ea;--card:#fffdf8;--ink:#2b2118;--mute:#7a6a5c;--o:#ef6c3e;--o2:#ffd9c4;--t:#2f8f83;--t2:#cfeee8;--y:#ffc94d;--line:#f0e2cf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Segoe UI",sans-serif}
+a{color:var(--o);text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--ink)}
+.logo i{width:34px;height:34px;border-radius:12px 12px 12px 4px;background:var(--o);display:grid;place-items:center}
+.logo i:after{content:"";width:8px;height:14px;border-radius:4px;background:#fff}
+.links{display:flex;gap:26px;font-weight:700;font-size:15px}
+.links a{color:var(--mute)}
+.navr{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.name{background:var(--y);border-radius:99px;padding:3px 12px;font-size:13px;transform:rotate(-3deg)}
+.lang{background:#fff;border:2px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--mute)}
+.lang b{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:48px 0 32px}
+h1{font-size:clamp(48px,8vw,88px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+h1 mark{background:linear-gradient(transparent 60%,var(--o2) 60%);color:inherit}
+.sub{font-size:20px;color:var(--mute);margin:20px 0 28px;max-width:470px}
+.plat>input{position:absolute;opacity:0;pointer-events:none}
+.os{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.os label{border:2px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;font-weight:800;font-size:15px;cursor:pointer;color:var(--mute)}
+.os label small{font-weight:700;font-size:12px;background:var(--t2);color:var(--t);border-radius:99px;padding:1px 8px;margin-left:6px}
+#w:checked~.os [for=w],#m:checked~.os [for=m],#l:checked~.os [for=l]{border-color:var(--ink);color:var(--ink)}
+.pane{display:none;flex-direction:column;gap:10px;align-items:flex-start}
+#w:checked~.pw,#m:checked~.pm,#l:checked~.pl{display:flex}
+.btn{display:inline-block;background:var(--o);color:#fff;font-weight:900;font-size:19px;padding:17px 32px;border-radius:18px;box-shadow:0 6px 0 #c4502a}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c4502a}
+.meta{font-size:14px;color:var(--mute);font-weight:600}
+.notify{display:flex;gap:8px;width:min(430px,100%);flex-wrap:wrap}
+.notify input{flex:1;min-width:180px;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font:inherit;font-size:16px;background:#fff;outline:0}
+.notify button{border:0;background:var(--t);color:#fff;font:inherit;font-weight:800;border-radius:14px;padding:12px 18px;cursor:pointer}
+.scene{position:relative;max-width:520px;margin-left:auto;width:100%}
+.blob{position:absolute;inset:-6% -4% 0 4%;z-index:0}
+.laptop{position:relative;z-index:1;margin:56px 12px 0}
+.screen{background:#fff;border:10px solid var(--ink);border-bottom-width:14px;border-radius:18px 18px 6px 6px;aspect-ratio:16/10;padding:18px;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
+.base{height:16px;background:var(--ink);border-radius:0 0 18px 18px;margin:0 -24px;position:relative}
+.base:after{content:"";position:absolute;left:42%;right:42%;top:0;height:6px;background:#5a4a3c;border-radius:0 0 6px 6px}
+.ln{height:8px;border-radius:4px;background:var(--line)}
+.typed{font-weight:800;font-size:clamp(14px,2vw,19px);white-space:nowrap;display:flex;align-items:center;margin-top:6px}
+.typed span{display:inline-block;overflow:hidden;max-width:0;animation:type 8s infinite}
+.caret{width:3px;height:1.2em;background:var(--o);border-radius:2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+.mouse{position:absolute;right:18%;bottom:18%;width:16px}
+.pill{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:3;background:var(--ink);color:#fff;border-radius:99px;padding:8px 16px 8px 12px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap;visibility:hidden;opacity:0;animation:pill 8s infinite;font-variant-numeric:tabular-nums}
+.pill i{width:10px;height:10px;border-radius:50%;background:#ff4d4d;animation:blink .9s steps(1) infinite}
+.pill b:after{content:"00:00";animation:timer 8s infinite}
+.bubble{position:absolute;left:-6px;top:56px;z-index:2;width:92px;visibility:hidden;animation:bub 8s infinite}
+.keyw{position:absolute;right:-6px;bottom:-34px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px}
+.key{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 16px;font-weight:900;font-size:16px;box-shadow:0 6px 0 var(--ink);animation:press 8s infinite;white-space:nowrap}
+.keyw small{font-weight:800;font-size:13px;color:var(--mute);background:var(--bg);padding:0 6px;border-radius:6px}
+section{padding:96px 0 0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:900;line-height:1.1;letter-spacing:-.01em}
+.c{text-align:center}
+.lead{font-size:19px;color:var(--mute);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px}
+.card svg{width:52px;height:52px;margin-bottom:12px}
+.card h3{font-size:19px;font-weight:900;line-height:1.25}
+.card p{font-size:15px;color:var(--mute);margin-top:6px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.g{background:#fff;border-radius:24px;padding:26px;position:relative;border:2px solid var(--line)}
+.g .num{position:absolute;top:-16px;left:22px;background:var(--t);color:#fff;font-weight:900;border-radius:12px;padding:2px 12px;font-size:15px}
+.g .ks{display:flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap}
+.g kbd{font:900 13px Nunito,sans-serif;border:2px solid var(--ink);border-radius:9px;padding:4px 9px;box-shadow:0 3px 0 var(--ink);background:#fff}
+.g h3{font-size:20px;font-weight:900}
+.g p{font-size:15px;color:var(--mute);margin-top:4px}
+.facts{margin-top:18px;background:var(--t2);border-radius:24px;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
+.facts p{font-size:16px;padding-left:28px;position:relative}
+.facts p:before{content:"✓";position:absolute;left:0;top:0;color:var(--t);font-weight:900}
+.story{background:var(--ink);color:#fff6ea;border-radius:32px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+.story svg{width:150px}
+.story h2{color:#fff}
+.story p{font-size:19px;color:#e9dccb;margin-top:14px;max-width:620px}
+.story p b{color:var(--y)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.st{background:#fff;border:2px solid var(--line);border-radius:24px;padding:24px}
+.st .n{width:40px;height:40px;border-radius:50%;background:var(--o2);color:var(--o);font-weight:900;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+.st h3{font-size:19px;font-weight:900}
+.st p{font-size:15px;color:var(--mute)}
+.tip{margin-top:18px;background:#e3efff;border-radius:24px;padding:20px 24px;display:flex;gap:16px;align-items:center}
+.tip svg{width:48px;flex:none}
+.tip p{font-size:16px;color:#1f3d66}
+.road{display:flex;align-items:flex-start;justify-content:space-between;margin-top:48px;position:relative;gap:12px}
+.road:before{content:"";position:absolute;left:12%;right:12%;top:36px;border-top:4px dashed #e3cfb4}
+.rs{flex:1;text-align:center;position:relative}
+.rs .dot{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:#fff;border:3px solid var(--line);font-size:30px}
+.rs.on .dot{background:var(--o);border-color:var(--o)}
+.rs h3{font-weight:900;font-size:20px}
+.rs p{color:var(--mute);font-size:15px}
+.faq{max-width:760px;margin:36px auto 0;display:grid;gap:12px}
+details{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 22px}
+summary{font-weight:900;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--o);font-size:24px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{color:var(--mute);margin-top:8px}
+.cta{text-align:center;padding:100px 0 0}
+.cta .btn{margin-top:26px}
+footer{margin-top:90px;padding:28px 0 40px;border-top:2px dashed var(--line);font-weight:700;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@keyframes press{0%,12%{transform:none;box-shadow:0 6px 0 var(--ink);background:#fff}14%,55%{transform:translateY(5px);box-shadow:0 1px 0 var(--ink);background:var(--y)}57%,100%{transform:none;box-shadow:0 6px 0 var(--ink);background:#fff}}
+@keyframes pill{0%,12%{opacity:0;visibility:hidden}15%,55%{opacity:1;visibility:visible}59%,100%{opacity:0;visibility:hidden}}
+@keyframes bub{0%,14%{visibility:hidden;opacity:0}17%,55%{visibility:visible;opacity:1}58%,100%{visibility:hidden;opacity:0}}
+@keyframes timer{0%,25%{content:"00:00"}26%,37%{content:"00:01"}38%,49%{content:"00:02"}50%,100%{content:"00:03"}}
+@keyframes type{0%,58%{max-width:0;opacity:1;animation-timing-function:steps(38,end)}80%,93%{max-width:19em;opacity:1}99%{opacity:0;max-width:19em}100%{opacity:0;max-width:0}}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:24px}.scene{margin:20px auto 0}.links{display:none}.cards{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr;padding:36px 24px;gap:12px}.story svg{width:96px}}
+@media(max-width:600px){
+.name{display:none}
+.cards,.how,.steps{grid-template-columns:1fr}
+.how{gap:28px}
+.facts{grid-template-columns:1fr;padding:20px}
+.road{flex-direction:column;gap:20px}
+.road:before{left:36px;right:auto;top:20px;bottom:20px;border-top:0;border-left:4px dashed #e3cfb4}
+.rs{display:flex;gap:16px;align-items:center;text-align:left}
+.rs .dot{margin:0;flex:none}
+.tip{flex-direction:column;align-items:flex-start}
+.screen{padding:12px;border-width:7px;border-bottom-width:10px}
+.bubble{width:64px;top:40px}
+.key{font-size:14px;padding:8px 12px}
+section{padding-top:72px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.typed span{max-width:none}.pill,.bubble{visibility:visible;opacity:1}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#"><img src="icon.svg" alt="" width="34" height="34" style="border-radius:9px">Skazal</a>
+<div class="links"><a href="#how">How it works</a><a href="#install">Install</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a></div>
+<div class="navr"><span class="name">or maybe «Skazal»?</span><span class="lang"><a href="index.html">RU</a> · <b>EN</b></span></div>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+<div>
+<h1>You talk.<br><mark>Your computer</mark><br>types.</h1>
+<p class="sub">Hold Right Ctrl, speak, let go. The text appears wherever your cursor is. Free, and no internet needed.</p>
+<div class="plat">
+<input type="radio" name="os" id="w" checked><input type="radio" name="os" id="m"><input type="radio" name="os" id="l">
+<div class="os"><label for="w">Windows</label><label for="m">macOS<small>soon</small></label><label for="l">Linux<small>soon</small></label></div>
+<div class="pane pw"><a class="btn" href="https://github.com/shmudivel1-hue/skazal/releases/latest">Download for Windows</a><span class="meta">Windows 10 and 11 · ~200 MB · free</span></div>
+<div class="pane pm"><a class="btn" href="https://t.me/shmudivel" target="_blank" rel="noopener">Get notified on Telegram</a><span class="meta">macOS is next in line</span></div>
+<div class="pane pl"><a class="btn" href="https://t.me/shmudivel" target="_blank" rel="noopener">Get notified on Telegram</a><span class="meta">Linux comes after macOS</span></div>
+</div>
+</div>
+
+<div class="scene">
+<svg class="blob" viewBox="0 0 200 200" preserveAspectRatio="none"><path fill="#ffe3cf" d="M44 18c28-18 76-14 108 4s46 58 36 94-38 66-78 74S30 176 14 140 16 36 44 18z"/></svg>
+<div class="pill"><i></i>rec <b></b></div>
+<svg class="bubble" viewBox="0 0 100 86"><path d="M12 4h76a8 8 0 0 1 8 8v42a8 8 0 0 1-8 8H40L20 82V62h-8a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8z" fill="#2f8f83"/><g fill="#fff"><rect x="24" y="28" width="6" height="12" rx="3"/><rect x="36" y="20" width="6" height="28" rx="3"/><rect x="48" y="14" width="6" height="40" rx="3"/><rect x="60" y="22" width="6" height="24" rx="3"/><rect x="72" y="28" width="6" height="12" rx="3"/></g></svg>
+<div class="laptop">
+<div class="screen">
+<div class="ln" style="width:40%"></div>
+<div class="ln" style="width:75%"></div>
+<div class="ln" style="width:60%"></div>
+<div class="typed"><span>Call at 10, send me the Figma link.</span><i class="caret"></i></div>
+<svg class="mouse" viewBox="0 0 18 24"><path d="M1 1v19l5-5 3.5 7 3-1.5L9 13.5h7z" fill="#2b2118" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+<div class="base"></div>
+</div>
+<div class="keyw"><div class="key">Right Ctrl</div><small>hold and talk</small></div>
+</div>
+</header>
+
+<section>
+<div class="c"><h2>Why it's handy</h2></div>
+<div class="cards">
+<div class="card"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#ffd9c4"/><path d="M26 12v14l9 6" stroke="#ef6c3e" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>Fast</h3><p>11 seconds of speech takes about 0.9 s to transcribe.</p></div>
+<div class="card"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#cfeee8"/><rect x="16" y="24" width="20" height="16" rx="4" fill="#2f8f83"/><path d="M20 24v-5a6 6 0 0 1 12 0v5" stroke="#2f8f83" stroke-width="4" fill="none"/></svg><h3>Your voice stays with you</h3><p>Works without internet. Nothing leaves your computer.</p></div>
+<div class="card"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#ffefc2"/><text x="26" y="31" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#2b2118">RU·EN</text></svg><h3>Russian and English</h3><p>Mixed in one sentence. Periods and commas included.</p></div>
+<div class="card"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#e3efff"/><rect x="12" y="16" width="28" height="18" rx="3" fill="#3b6fb6"/><rect x="20" y="36" width="12" height="4" rx="2" fill="#3b6fb6"/></svg><h3>On almost any PC</h3><p>8 GB of RAM is enough, no GPU needed.</p></div>
+</div>
+</section>
+
+<section id="how">
+<div class="c"><h2>How it works</h2><p class="lead">Just one key — Right Ctrl.</p></div>
+<div class="how">
+<div class="g"><span class="num">1</span><div class="ks"><kbd>Right Ctrl</kbd></div><h3>Hold and talk</h3><p>Let go — the text is typed wherever your cursor is.</p></div>
+<div class="g"><span class="num">2</span><div class="ks"><kbd>Right Ctrl</kbd><kbd>Right Ctrl</kbd></div><h3>Double-press — long recording</h3><p>Keep talking. A single press sends the part you've finished.</p></div>
+<div class="g"><span class="num">3</span><div class="ks"><kbd>Right Ctrl</kbd><kbd>Right Ctrl</kbd></div><h3>Double-press again — stop</h3><p>Recording stops.</p></div>
+</div>
+<div class="facts">
+<p>The GigaAM v4 model runs right on your computer</p>
+<p>Nothing is sent over the internet</p>
+<p>Russian and English mixed, punctuation added for you</p>
+<p>A personal dictionary learns from your corrections</p>
+<p>Recording indicator with a timer</p>
+<p>Tray icon, autostart, an "Update" button</p>
+</div>
+</section>
+
+<section>
+<div class="story">
+<svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="72" fill="#ef6c3e"/><path d="M40 52h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H70l-18 16v-16H40a10 10 0 0 1-10-10V62a10 10 0 0 1 10-10z" fill="#fff6ea"/><path d="M58 77c6 8 28 8 34 0" stroke="#2b2118" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="62" cy="68" r="4" fill="#2b2118"/><circle cx="88" cy="68" r="4" fill="#2b2118"/></svg>
+<div>
+<h2>Why we're making this</h2>
+<p>Talking is easier than typing. But voice typing usually costs you a subscription, a connection, and your recordings going to someone else's server.</p>
+<p>We want good voice typing for everyone: <b>private, offline, free and fast</b> — even on an old laptop.</p>
+</div>
+</div>
+</section>
+
+<section id="install">
+<div class="c"><h2>Three steps to install</h2></div>
+<div class="steps">
+<div class="st"><div class="n">1</div><h3>Download</h3><p>The installer is about 200 MB.</p></div>
+<div class="st"><div class="n">2</div><h3>Run it</h3><p>A blue Windows screen may pop up — that's normal.</p></div>
+<div class="st"><div class="n">3</div><h3>Talk</h3><p>Hold Right Ctrl in any window.</p></div>
+</div>
+<div class="tip">
+<svg viewBox="0 0 48 48"><path d="M24 3l18 7v12c0 12-8 20-18 23C14 42 6 34 6 22V10z" fill="#3b6fb6"/><path d="M24 14v12M24 32v1" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+<p><b>The blue SmartScreen window</b> shows up only once. Click "More info", then "Run anyway".</p>
+</div>
+</section>
+
+<section id="roadmap">
+<div class="c"><h2>What's next</h2><p class="lead">Windows first, then macOS and Linux.</p></div>
+<div class="road">
+<div class="rs on"><div class="dot"><svg width="34" viewBox="0 0 24 24"><path fill="#fff" d="M3 5l8-1v8H3zM12 4l9-1v9h-9zM3 13h8v8l-8-1zM12 13h9v9l-9-1z"/></svg></div><div><h3>Windows</h3><p>Available now</p></div></div>
+<div class="rs"><div class="dot"><svg width="30" viewBox="0 0 24 24"><path fill="#c9b69c" d="M16.5 3c.2 1.4-.4 2.7-1.2 3.6-.9.9-2.1 1.5-3.2 1.4-.2-1.3.4-2.7 1.2-3.5.9-1 2.3-1.5 3.2-1.5zM20 17.3c-.5 1.2-.8 1.7-1.4 2.7-.9 1.4-2.2 3-3.8 3-1.4 0-1.8-.9-3.6-.9-1.9 0-2.3.9-3.7.9-1.6 0-2.8-1.5-3.7-2.9-2.5-3.9-2.8-8.4-1.2-10.8 1.1-1.7 2.9-2.7 4.6-2.7 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.2 8.5z"/></svg></div><div><h3>macOS</h3><p>Up next</p></div></div>
+<div class="rs"><div class="dot"><svg width="40" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="7" ry="8" fill="#9c8a74"/><ellipse cx="12" cy="15.5" rx="4.5" ry="5.5" fill="#fff6ea"/><circle cx="10" cy="8" r="1.2" fill="#fff"/><circle cx="14" cy="8" r="1.2" fill="#fff"/><path d="M10 11h4l-2 2z" fill="#ffc94d"/></svg></div><div><h3>Linux</h3><p>After macOS</p></div></div>
+</div>
+</section>
+
+<section id="faq">
+<div class="c"><h2>Questions</h2></div>
+<div class="faq">
+<details open><summary>Do I need the internet?</summary><p>No. Everything is recognized on your computer by the GigaAM v4 model.</p></details>
+<details><summary>Which languages does it understand?</summary><p>Russian and English, even mixed together. Punctuation is added automatically.</p></details>
+<details><summary>Will it run on my computer?</summary><p>You need Windows 10 or 11 and 8 GB of RAM. No GPU required.</p></details>
+<details><summary>How much does it cost?</summary><p>Nothing. Skazal is free.</p></details>
+</div>
+</section>
+
+<div class="cta"><h2>Say your first sentence</h2><a class="btn" href="https://github.com/shmudivel1-hue/skazal/releases/latest">Download for Windows</a></div>
+</div>
+
+<style>.contact{padding:56px 0 32px;text-align:center}.contact h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:0 0 10px}.contact p{margin:0 0 22px;opacity:.75}.cbtn{display:inline-flex;align-items:center;gap:10px;margin:6px;padding:14px 22px;border-radius:16px;font-weight:800;text-decoration:none;border:2px solid #2b2118;color:#2b2118;background:#fff8e6}.cbtn.tg{background:#2b2118;color:#fff8e6}.cbtn svg{width:22px;height:22px}</style><section class="contact" id="contact"><div class="wrap"><h2>Get in touch</h2><p>Question, bug or idea — just message me. Want to contribute? Join on GitHub.</p><a class="cbtn tg" href="https://t.me/shmudivel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg>Message on Telegram</a><a class="cbtn" href="https://github.com/shmudivel1-hue/skazal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code & issues on GitHub</a></div></section>
+<footer><div class="wrap"><span>© 2026 Skazal</span><span>Windows now · macOS and Linux soon</span></div></footer>
+</body>
+</html>
