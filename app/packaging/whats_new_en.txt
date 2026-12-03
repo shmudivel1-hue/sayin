@@ -1,0 +1,3 @@
+- The second double press (end of continuous recording) now pastes the whole session text in order; nothing is pasted if nothing was said
+- New "Update" window shows what changed and updates with one button; checks at start and every 6 hours
+- Recording no longer gets stuck when the key is released in an administrator window: the text stays in the clipboard

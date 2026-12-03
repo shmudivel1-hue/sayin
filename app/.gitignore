@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+build/
+dist/
+out/
+models/
+*.onnx
+*.exe
+*.tar.bz2
+.venv/
+test-output/

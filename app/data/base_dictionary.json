@@ -1,0 +1,186 @@
+{
+ "_doc": "Базовый словарь «слышится → пишется» для всех. Слева — как GigaAM v4 записывает термин (проверено распознаванием синтезированных русских фраз), справа — как надо.",
+ "version": 1,
+ "rules": [
+  {
+   "heard": "гитхаб",
+   "written": "GitHub"
+  },
+  {
+   "heard": "гит хаб",
+   "written": "GitHub"
+  },
+  {
+   "heard": "гитлаб",
+   "written": "GitLab"
+  },
+  {
+   "heard": "гит лаб",
+   "written": "GitLab"
+  },
+  {
+   "heard": "пул реквест",
+   "written": "pull request"
+  },
+  {
+   "heard": "пулл реквест",
+   "written": "pull request"
+  },
+  {
+   "heard": "фронтинг",
+   "written": "фронтенд"
+  },
+  {
+   "heard": "бэкинд",
+   "written": "бэкенд"
+  },
+  {
+   "heard": "джейсон",
+   "written": "JSON"
+  },
+  {
+   "heard": "апи",
+   "written": "API"
+  },
+  {
+   "heard": "чат джипти",
+   "written": "ChatGPT"
+  },
+  {
+   "heard": "чат джи пи ти",
+   "written": "ChatGPT"
+  },
+  {
+   "heard": "чат gpt",
+   "written": "ChatGPT"
+  },
+  {
+   "heard": "чатджипити",
+   "written": "ChatGPT"
+  },
+  {
+   "heard": "клод",
+   "written": "Claude"
+  },
+  {
+   "heard": "антропик",
+   "written": "Anthropic"
+  },
+  {
+   "heard": "джемини",
+   "written": "Gemini"
+  },
+  {
+   "heard": "промп",
+   "written": "промпт"
+  },
+  {
+   "heard": "эл эл эм",
+   "written": "LLM"
+  },
+  {
+   "heard": "некст джей эс",
+   "written": "Next.js"
+  },
+  {
+   "heard": "негст джес",
+   "written": "Next.js"
+  },
+  {
+   "heard": "некст джес",
+   "written": "Next.js"
+  },
+  {
+   "heard": "ноуд джей эс",
+   "written": "Node.js"
+  },
+  {
+   "heard": "эн пи эм",
+   "written": "npm"
+  },
+  {
+   "heard": "вс код",
+   "written": "VS Code"
+  },
+  {
+   "heard": "вэ эс код",
+   "written": "VS Code"
+  },
+  {
+   "heard": "гугл догс",
+   "written": "Google Docs"
+  },
+  {
+   "heard": "гугл докс",
+   "written": "Google Docs"
+  },
+  {
+   "heard": "трело",
+   "written": "Trello"
+  },
+  {
+   "heard": "трелло",
+   "written": "Trello"
+  },
+  {
+   "heard": "пдф",
+   "written": "PDF"
+  },
+  {
+   "heard": "пэ дэ эф",
+   "written": "PDF"
+  },
+  {
+   "heard": "мвп",
+   "written": "MVP"
+  },
+  {
+   "heard": "эм ви пи",
+   "written": "MVP"
+  },
+  {
+   "heard": "сдк",
+   "written": "SDK"
+  },
+  {
+   "heard": "эс дэ кей",
+   "written": "SDK"
+  },
+  {
+   "heard": "ланфчин",
+   "written": "LangChain"
+  },
+  {
+   "heard": "лангчейн",
+   "written": "LangChain"
+  },
+  {
+   "heard": "ленгчейн",
+   "written": "LangChain"
+  },
+  {
+   "heard": "эй даблью эс",
+   "written": "AWS"
+  },
+  {
+   "heard": "эй даблю эс",
+   "written": "AWS"
+  },
+  {
+   "heard": "эс кью эль",
+   "written": "SQL"
+  },
+  {
+   "heard": "постгрес",
+   "written": "Postgres"
+  },
+  {
+   "heard": "пауэр би ай",
+   "written": "Power BI"
+  },
+  {
+   "heard": "ю эр эл",
+   "written": "URL"
+  }
+ ]
+}

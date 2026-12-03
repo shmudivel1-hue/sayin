@@ -5,8 +5,6 @@ Skazal is free offline voice typing for Windows: hold Right Ctrl, speak, release
 
 ## Install for a user (Windows 10/11)
 
-Status: the first public release is being prepared; until it is published the download link below returns 404.
-
 1. Download the latest installer: https://github.com/shmudivel1-hue/skazal/releases/latest/download/Skazal-Setup.exe
 2. Check the SHA256 against the one in the release notes of the latest release: https://github.com/shmudivel1-hue/skazal/releases/latest
 3. Run it. No admin rights needed. Windows SmartScreen may show a blue window once: «More info» → «Run anyway».
@@ -34,9 +32,21 @@ Ask the user before installing anything on their machine. Never type passwords o
 ## Improve it (pull requests)
 
 1. Fork, branch from `main`, keep one change per PR.
-2. App code (Python, in `app/`) and its tests are being published now. Planned CI on `windows-latest` for every PR: unit tests, recognition on sample WAVs, end-to-end paste into Notepad. Until then, PRs to the site and docs are welcome.
-3. Describe what and why; for UI changes attach a screenshot.
-4. Releases (planned): maintainers tag `vX.Y.Z`; CI builds `Skazal-Setup.exe`, computes SHA256 and publishes the release.
-5. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+2. App code is Python 3.12 in `app/` (package `diktovka`); see [app/README.md](app/README.md). Run the tests from `app/` (Windows 10/11 x64 for integration and e2e):
+   ```
+   python -m pip install -r requirements-dev.txt
+   python -m ruff check .
+   python -m pytest -m unit                  # pure logic, any OS, no models
+   python tools/fetch_models.py --dest models
+   set SKAZAL_MODELS_DIR=%CD%\models
+   python -m pytest -m integration           # recognition quality (word error rate) and speed on test clips
+   set SKAZAL_E2E=1
+   python -m pytest -m e2e                   # the real app types into Notepad (presses keys, opens windows)
+   ```
+   Run the e2e layer only on a desktop you are not using: it presses Right Ctrl and opens Notepad.
+3. CI (GitHub Actions, `.github/workflows/ci.yml`) runs lint, unit, integration and e2e tests on `windows-latest` for every push and PR that touches `app/` or `.github/workflows/`, and on manual run. Keep it green.
+4. Describe what and why; for UI changes attach a screenshot.
+5. Releases: maintainers tag `vX.Y.Z` (equal to `VERSION` in `app/diktovka/__init__.py`); `.github/workflows/release.yml` builds `Skazal-Setup.exe`, checks it with `--selftest`, computes SHA256 and publishes the release.
+6. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 The site (this repo's `index.html`, `en.html`) is served by GitHub Pages: https://shmudivel1-hue.github.io/skazal/

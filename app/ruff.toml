@@ -1,0 +1,18 @@
+# Lint for bugs, not for taste: pyflakes (F), pycodestyle errors (E) and warnings (W).
+target-version = "py312"
+line-length = 120
+extend-exclude = ["build", "dist", "models", ".venv"]
+
+[lint]
+select = ["E", "F", "W"]
+ignore = [
+    "E402",  # imports after code: tools add the repo to sys.path first, ctypes preloads go before imports
+    "E501",  # long lines: formatting is not a CI failure
+    "E701",  # one-line `if x: return` in small helpers
+    "E731",  # small lambdas assigned to names
+    "E741",  # short names like `l` in math helpers
+]
+
+[lint.per-file-ignores]
+"packaging/*.spec" = ["F821"]  # PyInstaller injects Analysis, PYZ, EXE, COLLECT, SPECPATH
+"tests/*" = ["E702"]           # `press(); release()` timing sequences read better on one line

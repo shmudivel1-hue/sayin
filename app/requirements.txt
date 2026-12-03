@@ -1,0 +1,6 @@
+# Runtime dependencies of Сказал (Skazal). Licences: BSD-3 (numpy), Apache-2.0 (sherpa-onnx),
+# MIT (sounddevice, comtypes). Versions are the ones the release build is tested with.
+numpy==2.5.5
+sherpa-onnx==2.0.3
+sounddevice==0.5.6
+comtypes==1.5.0; sys_platform == "win32"

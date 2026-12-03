@@ -1,0 +1,69 @@
+{
+ "license": "CC-BY-4.0",
+ "clips": [
+  {
+   "file": "ru_wifi.wav",
+   "group": "mixed",
+   "text": "Он сказал, что создал дверной звонок, работающий от WiFi.",
+   "seconds": 7.44,
+   "source": "google/fleurs ru_ru dev 10042203520901241191.wav",
+   "sha256": "1dd8ecc66dd14a34c5b357f04f133654271a4704a29ad9b302743801ac915bc9"
+  },
+  {
+   "file": "ru_coaster.wav",
+   "group": "mixed",
+   "text": "Большинство районов обслуживается небольшими японскими автобусами Coaster, удобными и надежными.",
+   "seconds": 6.96,
+   "source": "google/fleurs ru_ru dev 15148266892267581241.wav",
+   "sha256": "86fb36bbd232d03ea3b8bfd19447c110f8be19847c7a989d2e79f6be11936f55"
+  },
+  {
+   "file": "ru_aristarkh.wav",
+   "group": "ru",
+   "text": "Тысячи лет назад человек по имени Аристарх сказал, что Солнечная система вращается вокруг Солнца.",
+   "seconds": 7.26,
+   "source": "google/fleurs ru_ru dev 10121434821159649865.wav",
+   "sha256": "5ee97b24e41f9aa7a758284f44c690dfb83db4893d76da7e3b858593827f13ee"
+  },
+  {
+   "file": "ru_season.wav",
+   "group": "ru",
+   "text": "О первых случаях заболевания в этом сезоне было сообщено в июле.",
+   "seconds": 4.8,
+   "source": "google/fleurs ru_ru dev 10221250944584729444.wav",
+   "sha256": "63c95af4887ecf8178952c887358e98372defcc937bc2140a6bc9b28961a55f0"
+  },
+  {
+   "file": "en_satellite.wav",
+   "group": "en",
+   "text": "When you call someone who is thousands of miles away, you are using a satellite.",
+   "seconds": 6.54,
+   "source": "google/fleurs en_us dev 10010138729160973689.wav",
+   "sha256": "be306da04a74217fdbe2071b9312b0d720fb9679f180fd086b7b673a14509fca"
+  },
+  {
+   "file": "en_moldova.wav",
+   "group": "en",
+   "text": "The major religion in Moldova is Orthodox Christian.",
+   "seconds": 4.92,
+   "source": "google/fleurs en_us dev 10146705666908229607.wav",
+   "sha256": "f4a0fbe03de69012f1212b610e196ae221b6b3f9286066aa3d74c223d59c43a2"
+  },
+  {
+   "file": "en_islands.wav",
+   "group": "en",
+   "text": "The East African Islands are in the Indian Ocean off the eastern coast of Africa.",
+   "seconds": 4.44,
+   "source": "google/fleurs en_us dev 10238777279729691182.wav",
+   "sha256": "057fe9d838479688273dbbf0ba3a54d124716ecddb22c1c747d2fc466d79ae92"
+  },
+  {
+   "file": "en_festivals.wav",
+   "group": "en",
+   "text": "Some festivals have special camping areas for families with young children.",
+   "seconds": 6.84,
+   "source": "google/fleurs en_us dev 10280794863324544626.wav",
+   "sha256": "705549dd69d72bd1fe0d1bc604e870514f866de38f622eea4456463c8a2aac66"
+  }
+ ]
+}
