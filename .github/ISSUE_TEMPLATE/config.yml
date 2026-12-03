@@ -3,3 +3,6 @@ contact_links:
   - name: Telegram
     url: https://t.me/shmudivel
     about: Quick questions / Быстрые вопросы
+  - name: Ideas & discussions / Идеи и обсуждения
+    url: https://github.com/shmudivel1-hue/skazal/discussions
+    about: Suggest ideas — people and AI agents welcome
