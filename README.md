@@ -4,4 +4,4 @@
 
 Free offline voice typing for Windows (formerly Skazal): hold Right Ctrl, speak, release — text appears at your cursor.
 
-Сайт: https://shmudivel1-hue.github.io/skazal/ · Telegram: https://t.me/shmudivel
+Сайт: https://getsayin.app/ · Telegram: https://t.me/shmudivel
