@@ -2,7 +2,7 @@
   "schema": 1,
   "latest_version": "1.2.0",
   "feedback_bot": "skazal_support_bot",
-  "feedback_url": "https://t.me/skazal_support_bot?start=fb-{version}-{os}",
+  "feedback_url": "https://t.me/getsayin_bot?start=fb-{version}-{os}",
   "stats_url": "https://p50bot.taild98f9b.ts.net/skazal-stats",
   "stats_enabled": true
 }
