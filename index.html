@@ -691,5 +691,31 @@ if(el>=D[step-1])show(step%N+1,true)},100);
 })();
 </script>
 <!-- wm:js:end -->
+<!-- sayin-analytics:start — paste right before </body> in index.html and en.html (same snippet, it reads <html lang>) -->
+<script>
+(function(){
+var B="https://p50bot.taild98f9b.ts.net/sayin-ev/p",L=(document.documentElement.lang||"").indexOf("en")===0?"en":"ru";
+var q=location.search,m=q.match(/[?&]utm_id=([A-Za-z0-9_-]{1,62})/),s=q.match(/[?&]utm_source=([A-Za-z0-9_-]{1,40})/);
+var U=m?m[1]:(s?s[1]:""),R="",D=/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)?"m":"d";
+try{R=document.referrer?new URL(document.referrer).hostname.toLowerCase():""}catch(x){}
+if(R===location.hostname)R="";
+function hit(e,k){var i=new Image();i.src=B+"?e="+e+"&u="+encodeURIComponent(U)+"&l="+L+"&k="+encodeURIComponent(k||"")+"&r="+encodeURIComponent(R)+"&d="+D+"&n="+Math.random().toString(36).slice(2,8)}
+hit("view");
+var done={};
+addEventListener("scroll",function(){var h=document.documentElement,p=(h.scrollTop+innerHeight)/h.scrollHeight;
+if(p>=.5&&!done.a){done.a=1;hit("scroll50")}if(p>=.9&&!done.b){done.b=1;hit("scroll90")}},{passive:true});
+var secs=0;setInterval(function(){if(document.hidden)return;secs++;if(secs===10||secs===30||secs===60||secs===180)hit("t"+secs)},1000);
+document.addEventListener("click",function(ev){
+var a=ev.target&&ev.target.closest?ev.target.closest("a"):null;if(!a)return;
+var h=a.getAttribute("href")||"",k=(a.getAttribute("data-k")||a.className||"").split(" ")[0].replace(/[^A-Za-z0-9_-]/g,"").slice(0,24),e="";
+if(/\/releases\/.*\.exe/.test(h))e="dl";
+else if(/t\.me\//.test(h))e=/start=pro/.test(h)?"pro":/start=b2b/.test(h)?"b2b":/start=donate/.test(h)?"donate":"bot";
+else if(/github\.com/.test(h))e="gh";
+else if(h.charAt(0)==="#"){e="nav";k=h.slice(1).replace(/[^A-Za-z0-9_-]/g,"").slice(0,24)}
+else if(/en\.html|index\.html/.test(h))e="lang";
+if(e)hit(e,k)},true);
+})();
+</script>
+<!-- sayin-analytics:end -->
 </body>
 </html>
