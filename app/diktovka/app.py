@@ -12,6 +12,7 @@ import logging
 import os
 import sys
 import threading
+import webbrowser
 
 from . import VERSION, paths, settings as settings_store
 
@@ -22,6 +23,8 @@ WELCOME_TEXT = ("Удерживайте {key} и говорите — отпус
                 "Меню — правой кнопкой по значку.")
 ALREADY_RUNNING_TEXT = "Сказал уже работает — значок микрофона в трее. Удерживайте {key} и говорите."
 ENGINE_FAILED_TEXT = "Не удалось загрузить распознавание речи. Переустановите Сказал; подробности — в журнале."
+STATS_ON_TEXT = ("Спасибо! Раз в день уйдут только четыре значения: версия, Windows и два числа — сколько слов "
+                 "вставлено и сколько исправлено. Ни текста, ни имён. Выключить можно в том же пункте меню.")
 TRAY_PROMOTE_DELAYS_SEC = (8, 30, 90, 300)   # паузы между попытками: Windows заводит запись значка не сразу
 
 
@@ -32,6 +35,10 @@ class SkazalApp:
         from .tray import Tray
         from .update_scheduler import UpdateScheduler
         from .app_menu import build_menu
+        from .feedback_link import os_label
+        from .site_config_service import SiteConfigService
+        from .stats_reporter import StatsReporter
+        from .usage_stats import UsageStats
 
         self.single_instance = single_instance
         self.test_audio_dir = test_audio_dir
@@ -41,6 +48,11 @@ class SkazalApp:
         self.tray = Tray("Сказал — загружаю распознавание…", lambda: build_menu(self))
         self.updates = UpdateScheduler(lambda: self.settings, self.save_settings, self.notify, self.quit)
         self.tray.on_balloon_click = self._on_toast_click
+        self.open_url = webbrowser.open     # подменяется в тестах: браузер там не открываем
+        self.site_config = SiteConfigService()
+        self.usage_stats = UsageStats(lambda: self.settings.share_anonymous_stats)
+        self.stats_reporter = StatsReporter(self.usage_stats, lambda: self.settings.share_anonymous_stats,
+                                            self.site_config.current, VERSION, os_label())
         self.ready = False
         self.quit_event = threading.Event()
         self.mic = self.session = self.listener = self.learner = self.paste_worker = self.controller = None
@@ -56,6 +68,8 @@ class SkazalApp:
             threading.Thread(target=self._promote_tray_icon, args=(self.quit_event,), name="TrayPromote",
                              daemon=True).start()
         self.updates.start()
+        self.site_config.start()
+        self.stats_reporter.start()
         threading.Thread(target=self._start_engine, name="EngineLoad", daemon=True).start()
         self.quit_event.wait()
         self._shutdown()
@@ -97,13 +111,14 @@ class SkazalApp:
             self.mic.prepare()
         except Exception:
             log.exception("MIC_PREPARE_FAILED")   # нет микрофона сейчас — попробуем на нажатии
-        self.learner = CorrectionLearner(self.dictionary, on_event=self._on_learned)
+        self.learner = CorrectionLearner(self.dictionary, on_event=self._on_learned,
+                                         on_words_corrected=self.usage_stats.add_corrected)
         from . import win32_api
         last_window = LastPasteWindow(paths.last_paste_window_path(),
                                       lambda hwnd: win32_api.window_thread_and_pid(hwnd)[1])
         self.paste_worker = PasteWorker(self.dictionary, lambda: self.settings, self.notify, self.learner,
                                         on_idle=lambda: self.controller and self.controller.refresh_tray(),
-                                        last_window=last_window)
+                                        last_window=last_window, on_words_inserted=self.usage_stats.add_inserted)
         self.controller = DictationController(self.mic, self.session, self.paste_worker, self.overlay, self.tray,
                                               self.notify)
         self.listener = GestureListener(self.settings.hotkey, self.controller.handle)
@@ -122,7 +137,8 @@ class SkazalApp:
 
     def _shutdown(self) -> None:
         log.info("QUIT")
-        for stop in (lambda: self.listener and self.listener.stop(), self.updates.stop,
+        for stop in (lambda: self.listener and self.listener.stop(), self.updates.stop, self.site_config.stop,
+                     self.stats_reporter.stop,
                      lambda: self.mic and self.mic.close(), lambda: self.learner and self.learner.stop(),
                      self.overlay.stop, self.tray.stop):
             try:
@@ -173,6 +189,22 @@ class SkazalApp:
     def toggle_learning(self) -> None:
         self.settings.learn_corrections = not self.settings.learn_corrections
         self.save_settings()
+
+    def toggle_anonymous_stats(self) -> None:
+        self.settings.share_anonymous_stats = not self.settings.share_anonymous_stats
+        self.save_settings()
+        if self.settings.share_anonymous_stats:
+            self.notify("Сказал", STATS_ON_TEXT, "info")
+        else:
+            self.usage_stats.reset()
+
+    def report_problem(self) -> None:
+        from .feedback_link import build_feedback_url, os_label
+        self.open_url(build_feedback_url(self.site_config.current().feedback_url, VERSION, os_label()))
+
+    def open_how_to(self) -> None:
+        from .site_links import HOW_TO_URL
+        self.open_url(HOW_TO_URL)
 
     def toggle_autostart(self) -> None:
         self.settings.autostart = not self.settings.autostart

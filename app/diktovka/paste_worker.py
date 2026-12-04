@@ -37,8 +37,9 @@ TEXT_IN_CLIPBOARD_TEXT = "Вставить не удалось ({reason}) — т
 class PasteWorker:
     def __init__(self, dictionary, get_settings: Callable, notify: Callable, learner=None,
                  on_idle: Callable[[], None] = lambda: None, insert=None, current_window=None,
-                 last_window=None) -> None:
+                 last_window=None, on_words_inserted: Callable[[int], None] = lambda words: None) -> None:
         self.dictionary, self.get_settings, self.notify = dictionary, get_settings, notify
+        self.on_words_inserted = on_words_inserted
         if insert is None:                                  # Windows-модули — только на Windows (тесты на маке)
             from .text_inserter import insert_text as insert
         if current_window is None:
@@ -120,6 +121,7 @@ class PasteWorker:
 
     def _after_insert(self, text: str, result, settings) -> None:
         if result.ok and result.read_by_target:
+            self.on_words_inserted(len(text.split()))
             if self.learner and settings.learn_corrections:
                 self.learner.watch(text.strip())
             return

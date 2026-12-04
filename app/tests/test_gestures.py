@@ -1,4 +1,4 @@
-"""Жесты клавиши диктовки без клавиатуры и часов."""
+"""Жесты клавиши диктовки без клавиатуры и часов (порт stand/mac_reference/test_right_option_gestures.py)."""
 from diktovka.gestures import DictationGestures
 
 

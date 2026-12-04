@@ -1,4 +1,5 @@
-"""Меню значка в трее: состояние, микрофон, клавиша, Enter, словарь, обновления, автозапуск, выход.
+"""Меню значка в трее: состояние, микрофон, клавиша, Enter, исправления, анонимная статистика, словарь, обновления,
+автозапуск, журнал, «? Как пользоваться», «Сообщить об ошибке / идея», выход.
 Собирается заново при каждом открытии (галочки и список микрофонов всегда свежие)."""
 from __future__ import annotations
 
@@ -30,11 +31,15 @@ def build_menu(app) -> list[MenuItem]:
             for name, label in HOTKEY_LABELS.items()]),
         MenuItem("Enter после вставки", app.toggle_press_enter, checked=settings.press_enter),
         MenuItem("Учиться на моих исправлениях", app.toggle_learning, checked=settings.learn_corrections),
+        MenuItem("Помогать улучшать точность (анонимно)", app.toggle_anonymous_stats,
+                 checked=settings.share_anonymous_stats),
         MenuItem("Словарь…", app.open_dictionary),
         SEPARATOR,
         MenuItem(app.updates.menu_label(), app.updates.on_menu_click),
         MenuItem("Запускать при входе в Windows", app.toggle_autostart, checked=settings.autostart),
         MenuItem("Открыть журнал", app.open_log),
+        MenuItem("? Как пользоваться", app.open_how_to),
+        MenuItem("Сообщить об ошибке / идея", app.report_problem),
         SEPARATOR,
         MenuItem("Выход", app.quit),
     ]

@@ -31,6 +31,7 @@ class Settings:
     update_repo: str = ""          # пусто → UPDATE_REPO из update_source.py
     update_api_base: str = ""      # пусто → https://api.github.com
     learn_corrections: bool = True
+    share_anonymous_stats: bool = False   # «Помогать улучшать точность (анонимно)»: по умолчанию выкл
     extra: dict[str, Any] = field(default_factory=dict)
 
 

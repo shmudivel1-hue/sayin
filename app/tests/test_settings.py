@@ -44,3 +44,12 @@ def test_broken_settings_reset_with_warning_and_backup(tmp_path, caplog):
     assert loaded.press_enter is False
     assert (tmp_path / "settings.json.broken").read_text(encoding="utf-8") == "{broken"
     assert "SETTINGS_BROKEN" in caplog.text
+
+
+def test_anonymous_stats_is_off_by_default_and_saved(tmp_path):
+    path = tmp_path / "settings.json"
+    s = st.load(path)
+    assert s.share_anonymous_stats is False
+    s.share_anonymous_stats = True
+    st.save(s, path)
+    assert st.load(path).share_anonymous_stats is True

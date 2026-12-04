@@ -2,7 +2,8 @@
 
 watch(inserted_text) — звать сразу после вставки (фокус ещё в поле). Каждые 15 с до 60 с читаем поле,
 находим замены (correction_diff), каждую новую пару — в словарь (1-й раз «предложено», 2-й — правило включено),
-on_event(result, heard, written) — для уведомления в трее. Поле не читается — тихо ничего.
+on_event(result, heard, written) — для уведомления в трее; on_words_corrected(n) — сколько слов исправил пользователь
+(для анонимной статистики, только число). Поле не читается — тихо ничего.
 """
 from __future__ import annotations
 
@@ -23,9 +24,11 @@ POLL_SECONDS = 15.0
 class CorrectionLearner:
     def __init__(self, dictionary, on_event: Optional[Callable[[str, str, str], None]] = None,
                  capture=None, watch_seconds: float = WATCH_SECONDS, poll_seconds: float = POLL_SECONDS,
-                 clock: Callable[[], float] = time.monotonic):
+                 clock: Callable[[], float] = time.monotonic,
+                 on_words_corrected: Optional[Callable[[int], None]] = None):
         self.dictionary = dictionary
         self.on_event = on_event
+        self.on_words_corrected = on_words_corrected
         self._capture = capture
         self.watch_seconds, self.poll_seconds = watch_seconds, poll_seconds
         self._clock = clock
@@ -101,6 +104,8 @@ class CorrectionLearner:
             if (heard, written) in item["seen"]:
                 continue
             item["seen"].add((heard, written))
+            if self.on_words_corrected:
+                self.on_words_corrected(len(heard.split()))
             result = self.dictionary.add_suggestion(heard, written)
             log.info("LEARNER_CORRECTION HEARD=%r WRITTEN=%r RESULT=%s", heard, written, result)
             if self.on_event and result != "known":

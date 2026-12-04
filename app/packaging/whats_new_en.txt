@@ -1,3 +1,3 @@
-- The second double press (end of continuous recording) now pastes the whole session text in order; nothing is pasted if nothing was said
-- New "Update" window shows what changed and updates with one button; checks at start and every 6 hours
-- Recording no longer gets stuck when the key is released in an administrator window: the text stays in the clipboard
+- Three new tray menu items: "Сообщить об ошибке / идея" (Report a problem / idea: opens the support chat in Telegram), "? Как пользоваться" (How to use: instructions on the website) and the "Помогать улучшать точность (анонимно)" checkbox (Help improve accuracy, anonymously)
+- Anonymous statistics are sent only with your consent, and the checkbox is off by default: once a day four values go out — version, Windows and two numbers (words inserted and words you corrected); no text, no names
+- The program reads its settings from the website once a day; without internet it works as before

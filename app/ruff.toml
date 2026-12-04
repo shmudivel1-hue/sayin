@@ -1,7 +1,7 @@
 # Lint for bugs, not for taste: pyflakes (F), pycodestyle errors (E) and warnings (W).
 target-version = "py312"
 line-length = 120
-extend-exclude = ["build", "dist", "models", ".venv"]
+extend-exclude = ["build", "dist", "models", ".venv", "stand", "personal"]
 
 [lint]
 select = ["E", "F", "W"]

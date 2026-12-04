@@ -1,6 +1,6 @@
 # PyInstaller spec — Skazal.exe (onedir, без консоли). Собирать на Windows: python -m PyInstaller packaging/skazal.spec.
 # Модели сюда НЕ входят: их кладёт установщик (installer.iss) в {app}\models — сборка остаётся лёгкой.
-# В сборку попадают только пакет diktovka и data/ (tests/ и tools/ — нет).
+# personal/ (личный словарь), tests/, tools/, stand/ в сборку не попадают: берётся только пакет diktovka и data/.
 import os
 import re
 

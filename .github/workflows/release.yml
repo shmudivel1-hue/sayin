@@ -34,7 +34,7 @@ jobs:
         shell: pwsh
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
 
@@ -45,7 +45,7 @@ jobs:
           if ("v$version" -ne $env:TAG) { Write-Output "ERROR=tag $env:TAG != VERSION $version"; exit 1 }
           "VERSION=$version" >> $env:GITHUB_OUTPUT
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -58,7 +58,7 @@ jobs:
         run: python tools/fetch_models.py --cache-key >> $env:GITHUB_OUTPUT
 
       - name: Cache speech models
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: app/models
           key: ${{ steps.models.outputs.CACHE_KEY }}
@@ -94,7 +94,7 @@ jobs:
 
       - name: Built program passes --selftest
         env:
-          SKAZAL_E2E_EXE: ${{ github.workspace }}\app\build\dist\Skazal\Skazal.exe
+          SKAZAL_E2E_EXE: ${{ github.workspace }}\build\dist\Skazal\Skazal.exe
         run: python -m pytest tests/integration/test_selftest.py -s
 
       - name: Publish the release
@@ -113,7 +113,7 @@ jobs:
 
       - name: Keep the installer as a build artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: skazal-setup
           path: app/dist
