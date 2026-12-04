@@ -7,170 +7,274 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff6ea;--card:#fffdf8;--ink:#2b2118;--mute:#7a6a5c;--o:#ef6c3e;--o2:#ffd9c4;--t:#2f8f83;--t2:#cfeee8;--y:#ffc94d;--line:#f0e2cf}
+:root{--bg:#fff6ea;--card:#fffdf8;--ink:#2b2118;--mute:#6b5c4f;--o:#ef6c3e;--od:#c8481a;--o2:#ffd9c4;--t:#2f8f83;--td:#1f6b62;--t2:#cfeee8;--y:#ffc94d;--line:#f0e2cf}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Segoe UI",sans-serif}
-a{color:var(--o);text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--ink)}
-.logo i{width:34px;height:34px;border-radius:12px 12px 12px 4px;background:var(--o);display:grid;place-items:center}
-.logo i:after{content:"";width:8px;height:14px;border-radius:4px;background:#fff}
-.links{display:flex;gap:26px;font-weight:700;font-size:15px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--od);text-decoration:none}
+svg{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,246,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--ink);flex:none}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:24px;font-weight:700;font-size:15px}
 .links a{color:var(--mute)}
-.navr{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:700;font-size:14px}
-.name{background:var(--y);border-radius:99px;padding:3px 12px;font-size:13px;transform:rotate(-3deg)}
-.lang{background:#fff;border:2px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--mute)}
-.lang b{color:var(--ink)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:48px 0 32px}
-h1{font-size:clamp(48px,8vw,88px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
-h1 mark{background:linear-gradient(transparent 60%,var(--o2) 60%);color:inherit}
-.sub{font-size:20px;color:var(--mute);margin:20px 0 28px;max-width:470px}
+.links a:hover{color:var(--ink)}
+.navr{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
+.ico{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:99px;border:2px solid var(--line);background:#fff;color:var(--ink);flex:none}
+.ico:hover{background:var(--ink);color:#fff8e6}
+.en{color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:10px 6px}
+.dl{background:var(--od);color:#fff;border-radius:12px;padding:10px 18px;font-weight:900;font-size:15px;white-space:nowrap}
+.dl:hover,.btn:hover{background:#b53f15}
+.hero>*{min-width:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:56px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:4px 14px 4px 10px;font-weight:800;font-size:14px;color:var(--mute);margin-bottom:20px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--t)}
+h1{font-size:clamp(40px,5.4vw,68px);line-height:1.06;font-weight:900;letter-spacing:-.02em}
+h1 mark{background:linear-gradient(transparent 62%,var(--o2) 62%);color:inherit}
+.sub{font-size:20px;color:var(--mute);margin:20px 0 26px;max-width:480px}
 .plat>input{position:absolute;opacity:0;pointer-events:none}
-.os{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.os label{border:2px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;font-weight:800;font-size:15px;cursor:pointer;color:var(--mute)}
-.os label small{font-weight:700;font-size:12px;background:var(--t2);color:var(--t);border-radius:99px;padding:1px 8px;margin-left:6px}
+.os{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.os label{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.os label small{font-weight:800;font-size:12px;background:var(--t2);color:var(--td);border-radius:99px;padding:1px 8px;margin-left:6px}
 #w:checked~.os [for=w],#m:checked~.os [for=m],#l:checked~.os [for=l]{border-color:var(--ink);color:var(--ink)}
-.pane{display:none;flex-direction:column;gap:10px;align-items:flex-start}
+.plat>input:focus-visible~.os label{outline:2px solid var(--o2)}
+.pane{display:none;flex-direction:column;gap:12px;align-items:flex-start}
 #w:checked~.pw,#m:checked~.pm,#l:checked~.pl{display:flex}
-.btn{display:inline-block;background:var(--o);color:#fff;font-weight:900;font-size:19px;padding:17px 32px;border-radius:18px;box-shadow:0 6px 0 #c4502a}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c4502a}
-.meta{font-size:14px;color:var(--mute);font-weight:600}
-.notify{display:flex;gap:8px;width:min(430px,100%);flex-wrap:wrap}
-.notify input{flex:1;min-width:180px;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font:inherit;font-size:16px;background:#fff;outline:0}
-.notify button{border:0;background:var(--t);color:#fff;font:inherit;font-weight:800;border-radius:14px;padding:12px 18px;cursor:pointer}
-.scene{position:relative;max-width:520px;margin-left:auto;width:100%}
-.blob{position:absolute;inset:-6% -4% 0 4%;z-index:0}
-.laptop{position:relative;z-index:1;margin:56px 12px 0}
-.screen{background:#fff;border:10px solid var(--ink);border-bottom-width:14px;border-radius:18px 18px 6px 6px;aspect-ratio:16/10;padding:18px;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
-.base{height:16px;background:var(--ink);border-radius:0 0 18px 18px;margin:0 -24px;position:relative}
-.base:after{content:"";position:absolute;left:42%;right:42%;top:0;height:6px;background:#5a4a3c;border-radius:0 0 6px 6px}
-.ln{height:8px;border-radius:4px;background:var(--line)}
-.typed{font-weight:800;font-size:clamp(14px,2vw,19px);white-space:nowrap;display:flex;align-items:center;margin-top:6px}
-.typed span{display:inline-block;overflow:hidden;max-width:0;animation:type 8s infinite}
-.caret{width:3px;height:1.2em;background:var(--o);border-radius:2px;margin-left:2px;animation:blink 1s steps(1) infinite}
-.mouse{position:absolute;right:18%;bottom:18%;width:16px}
-.pill{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:3;background:var(--ink);color:#fff;border-radius:99px;padding:8px 16px 8px 12px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap;visibility:hidden;opacity:0;animation:pill 8s infinite;font-variant-numeric:tabular-nums}
-.pill i{width:10px;height:10px;border-radius:50%;background:#ff4d4d;animation:blink .9s steps(1) infinite}
-.pill b:after{content:"00:00";animation:timer 8s infinite}
-.bubble{position:absolute;left:-6px;top:56px;z-index:2;width:92px;visibility:hidden;animation:bub 8s infinite}
-.keyw{position:absolute;right:-6px;bottom:-34px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px}
-.key{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 16px;font-weight:900;font-size:16px;box-shadow:0 6px 0 var(--ink);animation:press 8s infinite;white-space:nowrap}
-.keyw small{font-weight:800;font-size:13px;color:var(--mute);background:var(--bg);padding:0 6px;border-radius:6px}
-section{padding:96px 0 0}
-h2{font-size:clamp(30px,4.4vw,46px);font-weight:900;line-height:1.1;letter-spacing:-.01em}
-.c{text-align:center}
-.lead{font-size:19px;color:var(--mute);margin-top:10px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px}
-.card svg{width:52px;height:52px;margin-bottom:12px}
-.card h3{font-size:19px;font-weight:900;line-height:1.25}
-.card p{font-size:15px;color:var(--mute);margin-top:6px}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.g{background:#fff;border-radius:24px;padding:26px;position:relative;border:2px solid var(--line)}
-.g .num{position:absolute;top:-16px;left:22px;background:var(--t);color:#fff;font-weight:900;border-radius:12px;padding:2px 12px;font-size:15px}
-.g .ks{display:flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap}
-.g kbd{font:900 13px Nunito,sans-serif;border:2px solid var(--ink);border-radius:9px;padding:4px 9px;box-shadow:0 3px 0 var(--ink);background:#fff}
-.g h3{font-size:20px;font-weight:900}
-.g p{font-size:15px;color:var(--mute);margin-top:4px}
-.facts{margin-top:18px;background:var(--t2);border-radius:24px;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
-.facts p{font-size:16px;padding-left:28px;position:relative}
-.facts p:before{content:"✓";position:absolute;left:0;top:0;color:var(--t);font-weight:900}
-.story{background:var(--ink);color:#fff6ea;border-radius:32px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
-.story svg{width:150px}
-.story h2{color:#fff}
-.story p{font-size:19px;color:#e9dccb;margin-top:14px;max-width:620px}
-.story p b{color:var(--y)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.btn{display:inline-block;background:var(--od);color:#fff;font-weight:900;font-size:19px;padding:16px 30px;border-radius:16px;box-shadow:0 5px 0 #96330f;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #96330f}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none;padding:14px 28px}
+.btn.ghost:hover{background:var(--ink);color:#fff8e6}
+.btn.alt{background:var(--td);box-shadow:0 5px 0 #154e47}
+.btn.alt:hover{background:#185950}
+.meta{font-size:14px;color:var(--mute);font-weight:700}
+.demo{position:relative;width:100%;max-width:560px;margin-left:auto}
+.demo:before{content:"";position:absolute;inset:-22px -26px -26px 30px;background:#ffe3cf;border-radius:44px;transform:rotate(2deg);z-index:0}
+.tabs{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs span{font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px;background:#fff;border:2px solid var(--line);color:var(--mute);transition:.25s}
+.tabs span.on{background:var(--ink);border-color:var(--ink);color:#fff8e6}
+.win{position:relative;z-index:1;background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:0 10px 0 var(--ink);overflow:hidden}
+.demo .bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:2px solid var(--line);background:var(--card)}
+.demo .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.demo .bar b{margin-left:8px;font-size:14px;font-weight:800;color:var(--mute)}
+.doc{padding:20px 22px 22px;height:186px;display:flex;flex-direction:column;gap:12px}
+.ctx{font-size:14px;font-weight:700;color:var(--mute);background:var(--bg);border-radius:12px;padding:8px 12px;align-self:flex-start;max-width:100%}
+.field{flex:1;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:800;font-size:19px;line-height:1.4;transition:border-color .2s}
+.demo.rec .field{border-color:var(--o)}
+.caret{display:inline-block;width:3px;height:1.1em;background:var(--o);border-radius:2px;margin-left:2px;vertical-align:-.18em;animation:blink 1s steps(1) infinite}
+.ctl{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--ink);color:#fff8e6}
+.key{flex:none;font-weight:900;font-size:14px;background:#fff;color:var(--ink);border-radius:10px;padding:7px 12px;box-shadow:0 4px 0 #8f7f70;transition:.12s}
+.demo.rec .key{transform:translateY(3px);box-shadow:0 1px 0 #8f7f70;background:var(--y)}
+.wave{display:flex;align-items:center;gap:3px;height:26px;flex:none}
+.wave i{width:4px;height:6px;border-radius:2px;background:#6b5c4f}
+.demo.rec .wave i{background:var(--o);animation:wv .7s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.1s!important}.wave i:nth-child(3){animation-delay:.25s!important}.wave i:nth-child(4){animation-delay:.05s!important}.wave i:nth-child(5){animation-delay:.3s!important}.wave i:nth-child(6){animation-delay:.15s!important}.wave i:nth-child(7){animation-delay:.35s!important}
+.stat{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.stat i{width:9px;height:9px;border-radius:50%;background:#7fd6c9}
+.demo.rec .stat i{background:#ff5a4d;animation:blink .9s steps(1) infinite}
+.demo.busy .stat i{background:var(--y)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:2px solid var(--line);border-radius:22px;margin-top:28px}
+.trust a,.trust div{display:flex;align-items:center;gap:12px;padding:18px 20px;color:var(--ink);border-left:2px solid var(--line)}
+.trust>:first-child{border-left:0}
+.trust svg{width:34px;height:34px;flex:none}
+.trust b{color:var(--ink);display:block;font-weight:900;font-size:16px;line-height:1.25}
+.trust span{display:block;font-size:13px;font-weight:700;color:var(--mute);line-height:1.3}
+section{padding-top:92px}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:900;line-height:1.12;letter-spacing:-.01em}
+.c{text-align:center;max-width:680px;margin:0 auto}
+.lead{color:var(--mute);font-size:19px;margin-top:10px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.bx{background:#fff;border:2px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column}
+.bx.w3{grid-column:span 3}
+.bx h3{font-size:21px;font-weight:900;line-height:1.25}
+.bx p{font-size:15px;color:var(--mute);margin-top:6px}
+.bx .v{margin-bottom:18px;min-height:56px;display:flex;align-items:center}
+.speed{width:100%;display:grid;gap:8px;font-weight:800;font-size:13px;color:var(--mute)}
+.speed div{display:flex;align-items:center;gap:10px}
+.speed em{font-style:normal;width:88px;flex:none}
+.speed i{height:14px;border-radius:7px;background:var(--o2);flex:1}
+.speed .f i{flex:0 0 8.2%;background:var(--o)}
+.speed b{color:var(--ink);flex:none;width:44px}
+.mix{font-weight:900;font-size:18px;line-height:1.45}
+.mix u{text-decoration:none;background:var(--t2);border-radius:6px;padding:0 5px}
+.mix s{text-decoration:none;color:var(--od)}
+.big{font-weight:900;font-size:44px;line-height:1;letter-spacing:-.02em}
+.big small{font-size:18px;color:var(--mute);margin-left:6px;letter-spacing:0}
+.dict{display:flex;flex-wrap:wrap;gap:6px;font-weight:800;font-size:14px}
+.dict span{border-radius:99px;padding:3px 12px;background:var(--bg);border:2px solid var(--line)}
+.dict span.x{text-decoration:line-through;color:var(--mute)}
+.dict span.ok{background:var(--t2);border-color:var(--t2);color:var(--td)}
+.rp{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:99px;padding:8px 16px 8px 12px;font-weight:800;font-size:15px}
+.rp i{width:10px;height:10px;border-radius:50%;background:#ff5a4d}
+.tray{display:flex;gap:10px;align-items:center}
+.tray .tb{width:40px;height:40px;border-radius:12px;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center}
+.tray .tb.a{background:var(--o);border-color:var(--o)}
+.tray svg{width:22px;height:22px}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.g{border-radius:24px;padding:28px;background:#fff;border:2px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;align-content:start}
+.g .num{grid-row:span 3;width:44px;height:44px;border-radius:50%;background:var(--t2);color:var(--td);font-weight:900;font-size:20px;display:grid;place-items:center}
+.ks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;font-weight:800;font-size:13px;color:var(--mute)}
+kbd{font:900 13px Nunito,"Segoe UI",sans-serif;border:2px solid var(--ink);border-radius:9px;padding:4px 9px;box-shadow:0 3px 0 var(--ink);background:#fff;color:var(--ink)}
+.g h3{font-size:21px;font-weight:900;line-height:1.25}
+.g p{font-size:15px;color:var(--mute)}
+.open{background:var(--ink);color:#fff6ea;border-radius:32px;padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.open h2{color:#fff}
+.open .txt p{font-size:18px;color:#e9dccb;margin-top:14px}
+.open .txt p b{color:var(--y)}
+.open .txt .btn{margin-top:26px;font-size:17px;padding:13px 24px;border-color:#fff6ea;color:#fff6ea;display:inline-flex;align-items:center;gap:10px}
+.open .txt .btn:hover{background:#fff6ea;color:var(--ink)}
+.open .txt .btn svg{width:20px;height:20px}
+.pts{display:grid;gap:12px}
+.pt{background:#3a2e24;border-radius:20px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.pt svg{width:38px;height:38px;flex:none}
+.pt b{display:block;font-weight:900;font-size:18px;color:#fff;line-height:1.3}
+.pt span{display:block;font-size:15px;color:#d9cab7;line-height:1.45;margin-top:2px}
+.pt a{color:var(--y);text-decoration:underline;text-underline-offset:3px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .st{background:#fff;border:2px solid var(--line);border-radius:24px;padding:24px}
-.st .n{width:40px;height:40px;border-radius:50%;background:var(--o2);color:var(--o);font-weight:900;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+.st .n{width:40px;height:40px;border-radius:50%;background:var(--o2);color:#a83a12;font-weight:900;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
 .st h3{font-size:19px;font-weight:900}
 .st p{font-size:15px;color:var(--mute)}
-.tip{margin-top:18px;background:#e3efff;border-radius:24px;padding:20px 24px;display:flex;gap:16px;align-items:center}
-.tip svg{width:48px;flex:none}
-.tip p{font-size:16px;color:#1f3d66}
-.road{display:flex;align-items:flex-start;justify-content:space-between;margin-top:48px;position:relative;gap:12px}
+.road{display:flex;align-items:flex-start;justify-content:space-between;margin-top:44px;position:relative;gap:12px}
 .road:before{content:"";position:absolute;left:12%;right:12%;top:36px;border-top:4px dashed #e3cfb4}
 .rs{flex:1;text-align:center;position:relative}
-.rs .dot{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:#fff;border:3px solid var(--line);font-size:30px}
+.rs .dot{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:#fff;border:3px solid var(--line)}
 .rs.on .dot{background:var(--o);border-color:var(--o)}
 .rs h3{font-weight:900;font-size:20px}
 .rs p{color:var(--mute);font-size:15px}
+.pro{background:var(--card);border:3px dashed #e3cfb4;border-radius:28px;padding:32px 36px;display:grid;grid-template-columns:1fr 1.25fr auto;gap:32px;align-items:center}
+.pro h2{font-size:clamp(28px,3.4vw,36px)}
+.soon{display:inline-block;background:var(--y);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:900;vertical-align:middle;transform:rotate(-3deg);margin-left:8px;letter-spacing:0}
+.pro>div>p{font-size:16px;color:var(--mute);margin-top:8px}
+.pro ul{list-style:none;display:grid;gap:12px}
+.pro li{display:flex;gap:12px;align-items:center;font-weight:700;font-size:16px;line-height:1.35}
+.pro li svg{flex:none;width:36px;height:36px}
+.pact{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.pact .btn{font-size:17px}
+.pact span{font-size:14px;font-weight:700;color:var(--mute);max-width:240px;text-wrap:balance}
+.team{background:var(--t2);border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.team .lead{max-width:600px;color:#2f4f4a}
+.tlist{list-style:none;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.tlist li{padding-left:32px;position:relative;font-size:15px;color:#2f4f4a}
+.tlist li b{display:block;font-size:17px;font-weight:900;color:var(--ink)}
+.tlist li:before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--td);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
+.tact{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.tact svg{width:170px}
+.tnote{font-size:14px;font-weight:700;color:#2f4f4a;max-width:230px}
 .faq{max-width:760px;margin:36px auto 0;display:grid;gap:12px}
 details{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 22px}
 summary{font-weight:900;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--o);font-size:24px;line-height:1}
+summary:after{content:"+";color:var(--od);font-size:24px;line-height:1}
 details[open] summary:after{content:"−"}
 details p{color:var(--mute);margin-top:8px}
-.cta{text-align:center;padding:100px 0 0}
+.cta{text-align:center;background:#ffe3cf;border-radius:32px;padding:60px 24px}
+.cta p{color:var(--mute);font-weight:700;margin-top:8px}
 .cta .btn{margin-top:26px}
-footer{margin-top:90px;padding:28px 0 40px;border-top:2px dashed var(--line);font-weight:700;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@keyframes press{0%,12%{transform:none;box-shadow:0 6px 0 var(--ink);background:#fff}14%,55%{transform:translateY(5px);box-shadow:0 1px 0 var(--ink);background:var(--y)}57%,100%{transform:none;box-shadow:0 6px 0 var(--ink);background:#fff}}
-@keyframes pill{0%,12%{opacity:0;visibility:hidden}15%,55%{opacity:1;visibility:visible}59%,100%{opacity:0;visibility:hidden}}
-@keyframes bub{0%,14%{visibility:hidden;opacity:0}17%,55%{visibility:visible;opacity:1}58%,100%{visibility:hidden;opacity:0}}
-@keyframes timer{0%,25%{content:"00:00"}26%,37%{content:"00:01"}38%,49%{content:"00:02"}50%,100%{content:"00:03"}}
-@keyframes type{0%,58%{max-width:0;opacity:1;animation-timing-function:steps(38,end)}80%,93%{max-width:19em;opacity:1}99%{opacity:0;max-width:19em}100%{opacity:0;max-width:0}}
+.contact{text-align:center}
+.contact p{color:var(--mute);margin:10px auto 24px;max-width:560px}
+.cbtns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.cbtn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:16px;font-weight:800;border:2px solid var(--ink);color:var(--ink);background:#fff;line-height:1.3}
+.cbtn:hover{background:var(--ink);color:#fff8e6}
+.cbtn.tg{background:var(--ink);color:#fff8e6}
+.cbtn.tg:hover{background:#463a2f}
+.cbtn svg{width:22px;height:22px;flex:none}
+.cbtn.heart svg{color:var(--od)}
+.cbtn.heart:hover svg{color:#ff9a78}
+footer{margin-top:92px;padding:28px 0 40px;border-top:2px dashed var(--line);font-weight:700;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+footer div{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--ink)}
 @keyframes blink{50%{opacity:0}}
-@media(max-width:900px){.hero{grid-template-columns:1fr;gap:24px}.scene{margin:20px auto 0}.links{display:none}.cards{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr;padding:36px 24px;gap:12px}.story svg{width:96px}}
+@keyframes wv{0%,100%{height:6px}50%{height:24px}}
+@media(max-width:1060px){.links{display:none}}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:44px;padding-top:36px}.demo{margin:0 auto}.trust{grid-template-columns:1fr 1fr}.trust>:nth-child(3){border-left:0}.trust>:nth-child(n+3){border-top:2px solid var(--line)}.bento{grid-template-columns:1fr 1fr}.bx,.bx.w3{grid-column:span 1}.open{grid-template-columns:1fr;padding:36px 28px;gap:28px}.team{grid-template-columns:1fr;padding:36px 28px;gap:28px}.tact{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left}.tact svg{display:none}.pro{grid-template-columns:1fr;gap:22px}.pact{align-items:flex-start;text-align:left}}
 @media(max-width:600px){
-.name{display:none}
-.cards,.how,.steps{grid-template-columns:1fr}
-.how{gap:28px}
-.facts{grid-template-columns:1fr;padding:20px}
+.wrap{padding:0 16px}
+nav .wrap{height:60px;gap:8px}
+.logo{font-size:20px}
+.ico{display:none}
+.navr{gap:6px}
+.dl{padding:11px 16px}
+.hero{padding:28px 0 24px;gap:40px}
+.sub{font-size:18px}
+.os label{padding:6px 11px;font-size:14px}
+.os label small{margin-left:4px;padding:1px 6px}
+.pane .btn{width:100%}
+.demo:before{inset:-14px -8px -18px 8px;border-radius:32px}
+.doc{padding:16px;height:182px}
+.field{font-size:17px}
+.ctl{padding:12px 14px;gap:10px}
+.wave i:nth-child(n+6){display:none}
+.stat{font-size:14px}
+.trust{grid-template-columns:1fr}
+.trust>*{border-left:0!important;border-top:2px solid var(--line)}
+.trust>:first-child{border-top:0}
+section{padding-top:68px}
+.bento,.how,.steps{grid-template-columns:1fr}
+.bx{padding:22px}
+.g{padding:22px;gap:6px 14px}
+.open{padding:30px 20px;border-radius:26px}
 .road{flex-direction:column;gap:20px}
 .road:before{left:36px;right:auto;top:20px;bottom:20px;border-top:0;border-left:4px dashed #e3cfb4}
 .rs{display:flex;gap:16px;align-items:center;text-align:left}
 .rs .dot{margin:0;flex:none}
-.tip{flex-direction:column;align-items:flex-start}
-.screen{padding:12px;border-width:7px;border-bottom-width:10px}
-.bubble{width:64px;top:40px}
-.key{font-size:14px;padding:8px 12px}
-section{padding-top:72px}
+.team{padding:28px 20px;border-radius:26px}
+.tlist{grid-template-columns:1fr}
+.pro{padding:24px 20px}
+.tact .btn,.pact .btn,.cta .btn{width:100%}
+.pact{align-items:stretch}
+.pact span,.tnote{max-width:none}
+.cta{padding:44px 20px;border-radius:26px}
+.cbtns{flex-direction:column;align-items:stretch}
+.cbtn{justify-content:center}
+footer{margin-top:68px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.typed span{max-width:none}.pill,.bubble{visibility:visible;opacity:1}}
-.team{background:var(--t2);border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
-.team .lead{max-width:600px;color:#3f5f5a}
-.tlist{list-style:none;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
-.tlist li{padding-left:32px;position:relative;font-size:15px;color:#3f5f5a}
-.tlist li b{display:block;font-size:17px;font-weight:900;color:var(--ink)}
-.tlist li:before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--t);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
-.tact{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.tact svg{width:170px}
-.btn.alt{background:var(--t);box-shadow:0 6px 0 #1f6b62}
-.btn.alt:active{box-shadow:0 2px 0 #1f6b62}
-.tnote{font-size:14px;font-weight:700;color:#3f5f5a;max-width:230px}
-.pro{background:var(--card);border:3px dashed #e3cfb4;border-radius:28px;padding:32px 36px;display:grid;grid-template-columns:1fr 1.25fr auto;gap:32px;align-items:center}
-.pro h2{font-size:clamp(28px,3.4vw,36px)}
-.soon{display:inline-block;background:var(--y);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:900;vertical-align:middle;transform:rotate(-3deg);margin-left:6px}
-.pro>div>p{font-size:16px;color:var(--mute);margin-top:8px}
-.pro ul{list-style:none;display:grid;gap:12px}
-.pro li{display:flex;gap:12px;align-items:center;font-weight:700;font-size:16px}
-.pro li svg{flex:none;width:36px;height:36px}
-.pact{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.pact .btn{font-size:17px;padding:14px 28px}
-.pact span{font-size:14px;font-weight:700;color:var(--mute);max-width:200px}
-@media(max-width:900px){.team{grid-template-columns:1fr;padding:36px 28px;gap:28px}.tact{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left}.tact svg{display:none}.pro{grid-template-columns:1fr;gap:22px}.pact{align-items:flex-start;text-align:left}}
-@media(max-width:600px){.team{padding:28px 20px;border-radius:26px}.tlist{grid-template-columns:1fr}.pro{padding:24px 20px}.tact .btn,.pact .btn{width:100%;text-align:center}.pact span,.tnote{max-width:none}}
-.ico{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:99px;border:2px solid var(--line);background:#fff;color:#2b2118}.ico:hover{background:#2b2118;color:#fff8e6}
-.tgtop{display:inline-flex;align-items:center;gap:8px;background:#229ed9;color:#fff;border-radius:99px;padding:7px 15px 7px 11px;font-weight:800;font-size:14px}
+@media(max-width:370px){
+.wrap{padding:0 14px}
+.logo{font-size:18px;gap:8px}
+.logo svg{width:30px;height:30px}
+.dl{padding:10px 12px;font-size:14px}
+.en{padding:10px 4px}
+h1{font-size:36px}
+.os label{padding:5px 9px;font-size:13px}
+.os label small{font-size:11px;padding:1px 5px}
+.tabs span{font-size:12px;padding:3px 10px}
+.btn{font-size:17px;padding:14px 18px}
+.field{font-size:16px}
+.ctl{gap:8px;padding:12px}
+.key{font-size:13px;padding:6px 9px}
+.wave i:nth-child(n+5){display:none}
+.stat{font-size:13px}
+.big{font-size:38px}
+.open,.team,.pro{padding-left:16px;padding-right:16px}
+}
+.tgtop{display:inline-flex;align-items:center;gap:8px;background:#229ed9;color:#fff;border-radius:99px;padding:9px 16px 9px 12px;font-weight:800;font-size:14px;white-space:nowrap;flex:none}
 .tgtop:hover{background:#1b86ba}
-.keynote{max-width:760px;margin:18px auto 0;text-align:center;font-size:16px;color:var(--mute)}
-.keynote kbd,.is kbd{font:900 13px Nunito,sans-serif;border:2px solid var(--ink);border-radius:8px;padding:1px 7px;box-shadow:0 2px 0 var(--ink);background:#fff;color:var(--ink)}
-.g .ks em{font-style:normal;font-weight:800;font-size:13px;color:var(--mute);align-self:center}
-.howx{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tgtop svg{flex:none}
+.bx .v .lk{width:56px;height:56px}
+.ks em{font-style:normal;font-weight:800;font-size:13px;color:var(--mute)}
+.keynote{max-width:760px;margin:22px auto 0;text-align:center;font-size:16px;color:var(--mute)}
+.keynote b{color:var(--ink)}
+.keynote kbd,.is kbd{border-radius:8px;padding:1px 7px;box-shadow:0 2px 0 var(--ink)}
+.howx{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .shot{background:#fff;border:2px solid var(--line);border-radius:24px;padding:16px;text-align:center}
 .shot img{max-width:100%;height:auto;border-radius:12px}
 .shot p{font-size:14px;color:var(--mute);margin-top:8px;font-weight:700}
-.isteps{display:grid;gap:18px;margin-top:44px}
+.facts{margin-top:18px;background:var(--t2);border-radius:24px;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
+.facts p{font-size:16px;padding-left:28px;position:relative;color:#2f4f4a}
+.facts p:before{content:"✓";position:absolute;left:0;top:0;color:var(--td);font-weight:900}
+.isteps{display:grid;gap:18px;margin-top:40px}
 .is{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:24px;padding:26px 30px}
-.is .n{width:40px;height:40px;border-radius:50%;background:var(--o2);color:var(--o);font-weight:900;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+.is>*{min-width:0}
+.is .n{width:40px;height:40px;border-radius:50%;background:var(--o2);color:#a83a12;font-weight:900;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
 .is h3{font-size:21px;font-weight:900;line-height:1.25}
 .is .tx p{font-size:16px;color:var(--mute);margin-top:8px}
 .is .tx p b{color:var(--ink)}
-.is .tx .btn{font-size:17px;padding:13px 24px;margin-top:14px}
-.is img{width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(43,33,24,.16)}
+.is .tx .btn{font-size:17px;padding:13px 24px;margin-top:16px}
+.is img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(43,33,24,.16)}
 .ss{background:#0a5fa8;color:#fff;font-family:"Segoe UI",system-ui,sans-serif;box-shadow:0 8px 24px rgba(43,33,24,.2);position:relative}
 .ss .x{position:absolute;right:16px;top:8px;font-size:18px;opacity:.85}
 .ss .in{padding:36px 30px 16px}
@@ -181,12 +285,16 @@ section{padding-top:72px}
 .ss .bar{border-top:1px solid rgba(255,255,255,.3);padding:14px 18px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .ss .b{border:2px solid #fff;padding:6px 18px;font-size:14px;font-weight:600;white-space:nowrap}
 .hl{outline:4px solid var(--o);outline-offset:4px;border-radius:4px;box-shadow:0 0 0 9px rgba(239,108,62,.35)}
-.foss{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;margin:0 auto 22px;max-width:760px;font-size:15px;color:var(--mute)}
+.foss{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;margin:0 auto 26px;padding:0 20px;max-width:800px;font-size:15px;color:var(--mute)}
 .foss b{color:var(--ink)}
-.ghl{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:6px 14px;color:var(--ink);font-weight:800;background:#fff}
+footer .ghl{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:7px 16px;color:var(--ink);font-weight:800;background:#fff;text-decoration:none}
+footer .ghl:hover{background:var(--ink);color:#fff8e6}
 .ghl svg{width:18px;height:18px}
+@keyframes timer{0%,25%{content:"00:00"}26%,37%{content:"00:01"}38%,49%{content:"00:02"}50%,100%{content:"00:03"}}
+@media(max-width:980px){.bento{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.is,.howx{grid-template-columns:1fr;gap:18px}.is{padding:22px 20px}}
-@media(max-width:600px){nav .wrap{height:auto;padding-top:12px;padding-bottom:12px}.navr{gap:6px;flex-wrap:nowrap}.tgtop{padding:6px 10px 6px 8px;font-size:13px}.lang{padding:3px 8px}.ico{width:32px;height:32px}}
+@media(max-width:600px){.bento{grid-template-columns:1fr}.facts{grid-template-columns:1fr;padding:20px}.how{gap:14px}.tgtop{padding:8px 12px 8px 9px;font-size:13px}.ss .in{padding:30px 18px 12px}.ss h4{font-size:22px}}
+@media(max-width:420px){.tgtop span{display:none}.tgtop{padding:9px}}
 /* wm:css:start — «Зачем два режима» */
 .wm{margin-top:44px;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:30px}
 .wm>h3{font-size:26px;font-weight:900;text-align:center;line-height:1.2}
@@ -282,18 +390,20 @@ section{padding-top:72px}
 @media(max-width:820px){.wm-two,.wm-stage,.wm-ex ul{grid-template-columns:1fr}.wm-stage{gap:18px}}
 @media(max-width:600px){.wm{padding:20px 12px;border-radius:24px}.wm>h3{font-size:23px}.wm-p{padding:16px}.wm-stage{padding:14px 12px}.wm-tr{margin:0 14px}.wm-labs span{font-size:12px}.wm-cap{font-size:16px;min-height:6.4em}.wm-rule{font-size:16px;padding:14px 16px}.wm-walk>h4{font-size:19px}.wm-ctl{gap:6px}.wm-ctl .wm-d{width:32px}.wm-on .wm-top{min-height:112px;align-content:flex-start}.wm-cap{min-height:8em}.wm-on .wm-walk{display:flex;flex-direction:column}.wm-walk>h4{order:0}.wm-on .wm-cap{order:1;margin:8px auto 12px}.wm-stage{order:2}.wm-ctl{order:3}}
 /* wm:css:end */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-<a class="logo" href="#"><img src="icon.svg" alt="" width="34" height="34" style="border-radius:9px">Сказал</a>
+<a class="logo" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="60" fill="#ef6c3e"/><rect x="92" y="40" width="72" height="116" rx="36" fill="#fff"/><path d="M60 124a68 68 0 0 0 136 0" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M128 192v28" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg>Сказал</a>
 <div class="links"><a href="#how">Как это работает</a><a href="#install">Установка</a><a href="#roadmap">Планы</a><a href="#teams">Для компаний</a><a href="#faq">Вопросы</a></div>
-<div class="navr"><a class="ico" href="https://t.me/skazal_support_bot?start=donate" target="_blank" rel="noopener" aria-label="Поддержать проект" title="Поддержать проект" style="color:#e0452b"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.4 1.1 4.4 2.6 1-1.5 2.4-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a class="tgtop" href="https://t.me/skazal_support_bot" target="_blank" rel="noopener" title="Написать в Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg>Telegram</a><span class="lang"><b>RU</b> · <a href="en.html">EN</a></span></div>
+<div class="navr"><a class="ico" href="https://t.me/skazal_support_bot?start=donate" target="_blank" rel="noopener" aria-label="Поддержать проект" title="Поддержать проект" style="color:#e0452b"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.4 1.1 4.4 2.6 1-1.5 2.4-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a class="tgtop" href="https://t.me/skazal_support_bot" target="_blank" rel="noopener" title="Написать в Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg><span>Telegram</span></a><a class="en" href="en.html" lang="en" hreflang="en" title="English version">EN</a><a class="dl" href="https://github.com/shmudivel1-hue/skazal/releases/latest/download/Skazal-Setup.exe">Скачать</a></div>
 </div></nav>
 
 <div class="wrap">
 <header class="hero">
 <div>
+<span class="eyebrow"><i></i>Голосовой ввод для Windows</span>
 <h1>Говорите —<br><mark>а печатает</mark><br>компьютер</h1>
 <p class="sub">Зажмите правый Ctrl, скажите, отпустите. Текст появится там, где стоит курсор. Бесплатно и без интернета.</p>
 <div class="plat">
@@ -305,31 +415,35 @@ section{padding-top:72px}
 </div>
 </div>
 
-<div class="scene">
-<svg class="blob" viewBox="0 0 200 200" preserveAspectRatio="none"><path fill="#ffe3cf" d="M44 18c28-18 76-14 108 4s46 58 36 94-38 66-78 74S30 176 14 140 16 36 44 18z"/></svg>
-<div class="pill"><i></i>запись <b></b></div>
-<svg class="bubble" viewBox="0 0 100 86"><path d="M12 4h76a8 8 0 0 1 8 8v42a8 8 0 0 1-8 8H40L20 82V62h-8a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8z" fill="#2f8f83"/><g fill="#fff"><rect x="24" y="28" width="6" height="12" rx="3"/><rect x="36" y="20" width="6" height="28" rx="3"/><rect x="48" y="14" width="6" height="40" rx="3"/><rect x="60" y="22" width="6" height="24" rx="3"/><rect x="72" y="28" width="6" height="12" rx="3"/></g></svg>
-<div class="laptop">
-<div class="screen">
-<div class="ln" style="width:40%"></div>
-<div class="ln" style="width:75%"></div>
-<div class="ln" style="width:60%"></div>
-<div class="typed"><span>Созвонимся в 10, скинь ссылку на Figma.</span><i class="caret"></i></div>
-<svg class="mouse" viewBox="0 0 18 24"><path d="M1 1v19l5-5 3.5 7 3-1.5L9 13.5h7z" fill="#2b2118" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div class="demo" id="demo" aria-label="Пример диктовки">
+<div class="tabs"><span class="on">Мессенджер</span><span>Почта</span><span>ИИ-агент</span></div>
+<div class="win">
+<div class="bar"><i></i><i></i><i></i><b id="dt">Чат с Аней</b></div>
+<div class="doc">
+<div class="ctx" id="dc">Аня: Когда созвон?</div>
+<div class="field"><span id="dx">Созвонимся в 10, скинь ссылку на GitHub.</span><i class="caret"></i></div>
 </div>
-<div class="base"></div>
+<div class="ctl"><span class="key">Right Ctrl</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="stat"><i></i><span id="ds">вставлено за 0,3 с</span></span></div>
 </div>
-<div class="keyw"><div class="key">Right Ctrl</div><small>держите и говорите</small></div>
 </div>
 </header>
 
-<section>
-<div class="c"><h2>Почему удобно</h2></div>
-<div class="cards">
-<div class="card"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#ffd9c4"/><path d="M26 12v14l9 6" stroke="#ef6c3e" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>Быстро</h3><p>11 секунд речи — около 0,9 с на распознавание.</p></div>
-<div class="card"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#cfeee8"/><rect x="16" y="24" width="20" height="16" rx="4" fill="#2f8f83"/><path d="M20 24v-5a6 6 0 0 1 12 0v5" stroke="#2f8f83" stroke-width="4" fill="none"/></svg><h3>Голос остаётся у вас</h3><p>Работает без интернета. Ничего не уходит с компьютера.</p></div>
-<div class="card"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#ffefc2"/><text x="26" y="31" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#2b2118">RU·EN</text></svg><h3>Русский и английский</h3><p>Вперемешку в одной фразе. Точки и запятые — сами.</p></div>
-<div class="card"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#e3efff"/><rect x="12" y="16" width="28" height="18" rx="3" fill="#3b6fb6"/><rect x="20" y="36" width="12" height="4" rx="2" fill="#3b6fb6"/></svg><h3>На любом ПК</h3><p>Хватит 8 ГБ памяти, видеокарта не нужна.</p></div>
+<div class="trust">
+<a href="#code"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffd9c4"/><path d="M14 12l-6 6 6 6M22 12l6 6-6 6" stroke="#c8481a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Открытый код</b><span>весь код на GitHub</span></span></a>
+<a href="#code"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffefc2"/><path d="M12 9h9l4 4v14H12z" fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linejoin="round"/><path d="M15.5 17h6M15.5 21.5h6" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>Лицензия MIT</b><span>можно менять и встраивать</span></span></a>
+<div><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#cfeee8"/><path d="M12 24h12a4.5 4.5 0 0 0 .6-9 6.5 6.5 0 0 0-12.4 1.6A3.8 3.8 0 0 0 12 24z" fill="none" stroke="#1f6b62" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 9l18 18" stroke="#1f6b62" stroke-width="3" stroke-linecap="round"/></svg><span><b>Без облака</b><span>голос не уходит с компьютера</span></span></div>
+<div><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#e3efff"/><text x="18" y="24" text-anchor="middle" font-family="Nunito,Segoe UI,sans-serif" font-weight="900" font-size="17" fill="#2c5a99">0₽</text></svg><span><b>Бесплатно</b><span>без подписки и аккаунта</span></span></div>
+</div>
+
+<section id="why">
+<div class="c"><h2>Почему удобно</h2><p class="lead">Всё, что нужно для диктовки, и ничего лишнего.</p></div>
+<div class="bento">
+<div class="bx"><div class="v"><div class="speed"><div><em>Вы говорите</em><i></i><b>11 с</b></div><div class="f"><em>Распознаём</em><i></i><b>0,9 с</b></div></div></div><h3>Быстро</h3><p>11 секунд речи — около 0,9 с на распознавание.</p></div>
+<div class="bx"><div class="v"><svg class="lk" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#cfeee8"/><rect x="16" y="24" width="20" height="16" rx="4" fill="#2f8f83"/><path d="M20 24v-5a6 6 0 0 1 12 0v5" stroke="#2f8f83" stroke-width="4" fill="none"/></svg></div><h3>Голос остаётся у вас</h3><p>Работает без интернета. Ничего не уходит с компьютера.</p></div>
+<div class="bx"><div class="v"><div class="mix">Скинь <u>pull request</u> в <u>Slack</u><s>,</s> посмотрю после обеда<s>.</s></div></div><h3>Русский и английский</h3><p>Вперемешку в одной фразе. Точки и запятые — сами.</p></div>
+<div class="bx"><div class="v"><div class="big">8 ГБ<small>памяти</small></div></div><h3>На любом ПК</h3><p>Хватит 8 ГБ памяти, видеокарта не нужна.</p></div>
+<div class="bx"><div class="v"><div class="dict"><span class="x">гитхаб</span><span class="ok">GitHub</span><span class="x">джейсон</span><span class="ok">JSON</span></div></div><h3>Личный словарь</h3><p>«Слышится → пишется». Учится на ваших исправлениях.</p></div>
+<div class="bx"><div class="v"><div class="tray"><span class="rp"><i></i>запись 00:03</span><span class="tb a"><svg viewBox="0 0 256 256"><rect x="92" y="40" width="72" height="116" rx="36" fill="#fff"/><path d="M60 124a68 68 0 0 0 136 0" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M128 192v28" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg></span></div></div><h3>Всегда под рукой</h3><p>Индикатор записи с таймером, иконка в трее, автозапуск и кнопка «Обновить».</p></div>
 </div>
 </section>
 
@@ -409,13 +523,17 @@ section{padding-top:72px}
 </div>
 </section>
 
-<section>
-<div class="story">
-<svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="72" fill="#ef6c3e"/><path d="M40 52h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H70l-18 16v-16H40a10 10 0 0 1-10-10V62a10 10 0 0 1 10-10z" fill="#fff6ea"/><path d="M58 77c6 8 28 8 34 0" stroke="#2b2118" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="62" cy="68" r="4" fill="#2b2118"/><circle cx="88" cy="68" r="4" fill="#2b2118"/></svg>
-<div>
+<section id="open">
+<div class="open">
+<div class="txt">
 <h2>Зачем мы это делаем</h2>
 <p>Говорить проще, чем печатать. Но обычно за голосовой ввод платят подпиской, интернетом и тем, что запись уходит на чужой сервер.</p>
 <p>Мы хотим, чтобы удобный голосовой ввод был у каждого: <b>приватный, офлайн, бесплатный и быстрый</b> — даже на старом ноутбуке.</p>
+</div>
+<div class="pts">
+<div class="pt"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#2f8f83"/><rect x="11" y="17" width="14" height="11" rx="3" fill="#fff"/><path d="M14 17v-3.5a4 4 0 0 1 8 0V17" stroke="#fff" stroke-width="3" fill="none"/></svg><div><b>Голос остаётся у вас</b><span>Модель GigaAM v4 работает прямо на компьютере. Голос и текст никуда не отправляются — в интернет программа ходит только за обновлениями.</span></div></div>
+<div class="pt"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ef6c3e"/><path d="M14 12l-6 6 6 6M22 12l6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Открытый код</b><span>Всё, что делает программа, можно прочитать и проверить на GitHub.</span></div></div>
+<div class="pt"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffc94d"/><path d="M12 9h9l4 4v14H12z" fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linejoin="round"/><path d="M15.5 17h6M15.5 21.5h6" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>Лицензия MIT</b><span>Берите, меняйте, встраивайте в свои проекты.</span></div></div>
 </div>
 </div>
 </section>
@@ -446,7 +564,15 @@ section{padding-top:72px}
 <div class="pro">
 <div><h2>Pro<span class="soon">скоро</span></h2><p>Бесплатная версия останется бесплатной. Pro — для тех, кому нужно больше.</p></div>
 <ul><li><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffd9c4"/><path d="M11 17a7 7 0 0 1 12.5-4.3M25 19a7 7 0 0 1-12.5 4.3" stroke="#ef6c3e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24.5 9v4.5H20M11.5 27v-4.5H16" stroke="#ef6c3e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Словарь синхронизируется между вашими компьютерами</li><li><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#cfeee8"/><path d="M10 20v-2a8 8 0 0 1 16 0v2" stroke="#2f8f83" stroke-width="3" fill="none"/><rect x="8" y="19" width="6" height="9" rx="3" fill="#2f8f83"/><rect x="22" y="19" width="6" height="9" rx="3" fill="#2f8f83"/></svg>Режим для созвонов и встреч: расшифровка всего разговора</li><li><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#e3efff"/><path d="M14 12l-6 6 6 6M22 12l6 6-6 6" stroke="#3b6fb6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Интеграция с Claude Code и Cursor</li></ul>
-<div class="pact"><a class="btn" href="https://t.me/skazal_support_bot?start=pro" target="_blank" rel="noopener">Хочу Pro</a><span>Сделаем, если наберётся 50 заявок</span></div>
+<div class="pact"><a class="btn ghost" href="https://t.me/skazal_support_bot?start=pro" target="_blank" rel="noopener">Хочу Pro</a><span>Сделаем, если наберётся 50 заявок</span></div>
+</div>
+</section>
+
+<section id="teams">
+<div class="team">
+<div><h2>Для компаний</h2><p class="lead">Сказал можно развернуть для всей команды — так, чтобы голос не покидал вашу сеть.</p>
+<ul class="tlist"><li><b>Разворачиваем внутри вашей сети</b>Записи не выходят за пределы сети компании.</li><li><b>Соберём общий словарь команды</b>Ваши термины, названия продуктов и имена.</li><li><b>Установка и поддержка</b>Поставим на все компьютеры и поможем, если что-то не так.</li><li><b>Связка с вашими инструментами</b>Текст сразу попадает туда, где вы работаете.</li></ul></div>
+<div class="tact"><svg viewBox="0 0 170 160" aria-hidden="true"><circle cx="85" cy="82" r="74" fill="#fff6ea"/><rect x="46" y="28" width="78" height="104" rx="14" fill="#2b2118"/><g fill="#463a2f"><rect x="56" y="40" width="58" height="22" rx="6"/><rect x="56" y="69" width="58" height="22" rx="6"/><rect x="56" y="98" width="58" height="22" rx="6"/></g><circle cx="67" cy="51" r="4" fill="#ef6c3e"/><circle cx="67" cy="80" r="4" fill="#2f8f83"/><circle cx="67" cy="109" r="4" fill="#ffc94d"/><g stroke="#7a6a5c" stroke-width="3" stroke-linecap="round"><path d="M80 51h24M80 80h18M80 109h22"/></g><circle cx="126" cy="122" r="25" fill="#2f8f83" stroke="#cfeee8" stroke-width="5"/><rect x="115" y="119" width="22" height="16" rx="4" fill="#fff"/><path d="M119 119v-5a7 7 0 0 1 14 0v5" stroke="#fff" stroke-width="4" fill="none"/></svg><a class="btn alt" href="https://t.me/skazal_support_bot?start=b2b" target="_blank" rel="noopener">Обсудить пилот</a><span class="tnote">Первый пилот — на особых условиях.</span></div>
 </div>
 </section>
 
@@ -466,19 +592,52 @@ section{padding-top:72px}
 </div>
 </section>
 
-<div class="cta"><h2>Скажите первую фразу</h2><a class="btn" href="https://github.com/shmudivel1-hue/skazal/releases/latest/download/Skazal-Setup.exe">Скачать для Windows</a></div>
+<section>
+<div class="cta"><h2>Скажите первую фразу</h2><p>Windows 10 и 11 · ~185 МБ · бесплатно</p><a class="btn" href="https://github.com/shmudivel1-hue/skazal/releases/latest/download/Skazal-Setup.exe">Скачать для Windows</a></div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Связаться</h2>
+<p>Вопрос, ошибка или идея — пишите в Telegram.</p>
+<div class="cbtns"><a class="cbtn tg" href="https://t.me/skazal_support_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg>Написать в Telegram</a><a class="cbtn heart" href="https://t.me/skazal_support_bot?start=donate" target="_blank" rel="noopener" title="Бот спросит сумму и удобный способ (Kaspi, Alipay, крипта) и пришлёт реквизиты лично."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.4 1.1 4.4 2.6 1-1.5 2.4-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>Поддержать проект</a></div>
+</section>
 </div>
 
-<div class="wrap"><section id="teams">
-<div class="team">
-<div><h2>Для компаний</h2><p class="lead">Сказал можно развернуть для всей команды — так, чтобы голос не покидал вашу сеть.</p>
-<ul class="tlist"><li><b>Разворачиваем внутри вашей сети</b>Записи не выходят за пределы сети компании.</li><li><b>Соберём общий словарь команды</b>Ваши термины, названия продуктов и имена.</li><li><b>Установка и поддержка</b>Поставим на все компьютеры и поможем, если что-то не так.</li><li><b>Связка с вашими инструментами</b>Текст сразу попадает туда, где вы работаете.</li></ul></div>
-<div class="tact"><svg viewBox="0 0 170 160" aria-hidden="true"><circle cx="85" cy="82" r="74" fill="#fff6ea"/><rect x="46" y="28" width="78" height="104" rx="14" fill="#2b2118"/><g fill="#463a2f"><rect x="56" y="40" width="58" height="22" rx="6"/><rect x="56" y="69" width="58" height="22" rx="6"/><rect x="56" y="98" width="58" height="22" rx="6"/></g><circle cx="67" cy="51" r="4" fill="#ef6c3e"/><circle cx="67" cy="80" r="4" fill="#2f8f83"/><circle cx="67" cy="109" r="4" fill="#ffc94d"/><g stroke="#7a6a5c" stroke-width="3" stroke-linecap="round"><path d="M80 51h24M80 80h18M80 109h22"/></g><circle cx="126" cy="122" r="25" fill="#2f8f83" stroke="#cfeee8" stroke-width="5"/><rect x="115" y="119" width="22" height="16" rx="4" fill="#fff"/><path d="M119 119v-5a7 7 0 0 1 14 0v5" stroke="#fff" stroke-width="4" fill="none"/></svg><a class="btn alt" href="https://t.me/skazal_support_bot?start=b2b" target="_blank" rel="noopener">Обсудить пилот</a><span class="tnote">Первый пилот — на особых условиях.</span></div>
-</div>
-</section></div>
+<footer><div class="foss" id="code"><span><b>Сказал — открытый проект (open source).</b> Весь код открыт по лицензии MIT: его может проверить, собрать и улучшить любой.</span><a class="ghl" href="https://github.com/shmudivel1-hue/skazal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Код на GitHub</a></div><div class="wrap"><span>© 2026 Сказал</span><span>Windows — сейчас · macOS и Linux — скоро</span><div><a href="https://t.me/skazal_support_bot" target="_blank" rel="noopener">Telegram</a><a href="https://github.com/shmudivel1-hue/skazal/blob/main/LICENSE" target="_blank" rel="noopener">Лицензия</a><a href="en.html" lang="en" hreflang="en">English</a></div></div></footer>
 
-<style>.contact{padding:56px 0 32px;text-align:center}.contact h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:0 0 10px}.contact p{margin:0 0 22px;opacity:.75}.cbtn{display:inline-flex;align-items:center;gap:10px;margin:6px;padding:14px 22px;border-radius:16px;font-weight:800;text-decoration:none;border:2px solid #2b2118;color:#2b2118;background:#fff8e6}.cbtn.tg{background:#2b2118;color:#fff8e6}.cbtn svg{width:22px;height:22px}</style><section class="contact" id="contact"><div class="wrap"><h2>Связаться</h2><p>Вопрос, ошибка или идея — пишите в Telegram.</p><a class="cbtn" style="background:#e0452b;border-color:#e0452b;color:#fff" href="https://t.me/skazal_support_bot?start=donate" target="_blank" rel="noopener" title="Бот спросит сумму и удобный способ (Kaspi, Alipay, крипта) и пришлёт реквизиты лично.">❤ Поддержать проект</a><a class="cbtn tg" href="https://t.me/skazal_support_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg>Написать в Telegram</a></div></section>
-<footer><div class="foss"><span><b>Сказал — открытый проект (open source).</b> Весь код открыт по лицензии MIT: его может проверить, собрать и улучшить любой.</span><a class="ghl" href="https://github.com/shmudivel1-hue/skazal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Код на GitHub</a></div><div class="wrap"><span>© 2026 Сказал</span><span>Windows — сейчас · macOS и Linux — скоро</span></div></footer>
+<script>
+(function(){
+var d=document.getElementById("demo");
+if(!d||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var tabs=d.querySelectorAll(".tabs span"),dt=document.getElementById("dt"),dc=document.getElementById("dc"),dx=document.getElementById("dx"),ds=document.getElementById("ds");
+var sc=[
+{t:"Чат с Аней",c:"Аня: Когда созвон?",x:"Созвонимся в 10, скинь ссылку на GitHub."},
+{t:"Новое письмо",c:"Тема: Договор",x:"Добрый день. Отправляю договор, посмотрите, пожалуйста, до пятницы."},
+{t:"Claude Code",c:"Задача для агента",x:"Добавь в README раздел про установку и поправь тесты."}
+];
+var i=0;
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function run(){
+await wait(2600);
+for(;;){
+i=(i+1)%sc.length;
+var s=sc[i];
+tabs.forEach(function(e,n){e.classList.toggle("on",n===i)});
+dt.textContent=s.t;dc.textContent=s.c;dx.textContent="";ds.textContent="держите и говорите";
+await wait(900);
+d.classList.add("rec");
+for(var n=0;n<3;n++){ds.textContent="запись 00:0"+n;await wait(800)}
+d.classList.remove("rec");d.classList.add("busy");ds.textContent="распознаю…";
+await wait(500);
+d.classList.remove("busy");
+for(var k=1;k<=s.x.length;k++){dx.textContent=s.x.slice(0,k);await wait(16)}
+ds.textContent="вставлено за 0,3 с";
+await wait(3000);
+}
+}
+run();
+})();
+</script>
 <!-- wm:js:start -->
 <script>
 (function(){
