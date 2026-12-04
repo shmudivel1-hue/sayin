@@ -153,13 +153,47 @@ section{padding-top:72px}
 .pact span{font-size:14px;font-weight:700;color:var(--mute);max-width:200px}
 @media(max-width:900px){.team{grid-template-columns:1fr;padding:36px 28px;gap:28px}.tact{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left}.tact svg{display:none}.pro{grid-template-columns:1fr;gap:22px}.pact{align-items:flex-start;text-align:left}}
 @media(max-width:600px){.team{padding:28px 20px;border-radius:26px}.tlist{grid-template-columns:1fr}.pro{padding:24px 20px}.tact .btn,.pact .btn{width:100%;text-align:center}.pact span,.tnote{max-width:none}}
-.ico{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:99px;border:2px solid var(--line);background:#fff;color:#2b2118}.ico:hover{background:#2b2118;color:#fff8e6}</style>
+.ico{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:99px;border:2px solid var(--line);background:#fff;color:#2b2118}.ico:hover{background:#2b2118;color:#fff8e6}
+.tgtop{display:inline-flex;align-items:center;gap:8px;background:#229ed9;color:#fff;border-radius:99px;padding:7px 15px 7px 11px;font-weight:800;font-size:14px}
+.tgtop:hover{background:#1b86ba}
+.keynote{max-width:760px;margin:18px auto 0;text-align:center;font-size:16px;color:var(--mute)}
+.keynote kbd,.is kbd{font:900 13px Nunito,sans-serif;border:2px solid var(--ink);border-radius:8px;padding:1px 7px;box-shadow:0 2px 0 var(--ink);background:#fff;color:var(--ink)}
+.g .ks em{font-style:normal;font-weight:800;font-size:13px;color:var(--mute);align-self:center}
+.howx{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.shot{background:#fff;border:2px solid var(--line);border-radius:24px;padding:16px;text-align:center}
+.shot img{max-width:100%;height:auto;border-radius:12px}
+.shot p{font-size:14px;color:var(--mute);margin-top:8px;font-weight:700}
+.isteps{display:grid;gap:18px;margin-top:44px}
+.is{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:24px;padding:26px 30px}
+.is .n{width:40px;height:40px;border-radius:50%;background:var(--o2);color:var(--o);font-weight:900;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+.is h3{font-size:21px;font-weight:900;line-height:1.25}
+.is .tx p{font-size:16px;color:var(--mute);margin-top:8px}
+.is .tx p b{color:var(--ink)}
+.is .tx .btn{font-size:17px;padding:13px 24px;margin-top:14px}
+.is img{width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(43,33,24,.16)}
+.ss{background:#0a5fa8;color:#fff;font-family:"Segoe UI",system-ui,sans-serif;box-shadow:0 8px 24px rgba(43,33,24,.2);position:relative}
+.ss .x{position:absolute;right:16px;top:8px;font-size:18px;opacity:.85}
+.ss .in{padding:36px 30px 16px}
+.ss h4{font-weight:300;font-size:27px;line-height:1.2;margin-bottom:16px}
+.ss p{font-size:14px;line-height:1.5;margin:0 0 12px}
+.ss .lnk{text-decoration:underline;padding:2px 4px}
+.ss .kv{margin:2px 0}
+.ss .bar{border-top:1px solid rgba(255,255,255,.3);padding:14px 18px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ss .b{border:2px solid #fff;padding:6px 18px;font-size:14px;font-weight:600;white-space:nowrap}
+.hl{outline:4px solid var(--o);outline-offset:4px;border-radius:4px;box-shadow:0 0 0 9px rgba(239,108,62,.35)}
+.foss{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;margin:0 auto 22px;max-width:760px;font-size:15px;color:var(--mute)}
+.foss b{color:var(--ink)}
+.ghl{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:6px 14px;color:var(--ink);font-weight:800;background:#fff}
+.ghl svg{width:18px;height:18px}
+@media(max-width:900px){.is,.howx{grid-template-columns:1fr;gap:18px}.is{padding:22px 20px}}
+@media(max-width:600px){nav .wrap{height:auto;padding-top:12px;padding-bottom:12px}.navr{gap:6px;flex-wrap:nowrap}.tgtop{padding:6px 10px 6px 8px;font-size:13px}.lang{padding:3px 8px}.ico{width:32px;height:32px}}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#"><img src="icon.svg" alt="" width="34" height="34" style="border-radius:9px">Сказал</a>
 <div class="links"><a href="#how">Как это работает</a><a href="#install">Установка</a><a href="#roadmap">Планы</a><a href="#teams">Для компаний</a><a href="#faq">Вопросы</a></div>
-<div class="navr"><a class="ico" href="https://t.me/skazal_support_bot?start=donate" target="_blank" rel="noopener" aria-label="Поддержать проект" title="Поддержать проект" style="color:#e0452b"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.4 1.1 4.4 2.6 1-1.5 2.4-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a class="ico" href="https://t.me/skazal_support_bot" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Написать в Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg></a><a class="ico" href="https://github.com/shmudivel1-hue/skazal" target="_blank" rel="noopener" aria-label="Код на GitHub" title="Код на GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a><span class="lang"><b>RU</b> · <a href="en.html">EN</a></span></div>
+<div class="navr"><a class="ico" href="https://t.me/skazal_support_bot?start=donate" target="_blank" rel="noopener" aria-label="Поддержать проект" title="Поддержать проект" style="color:#e0452b"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.4 1.1 4.4 2.6 1-1.5 2.4-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a class="tgtop" href="https://t.me/skazal_support_bot" target="_blank" rel="noopener" title="Написать в Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg>Telegram</a><span class="lang"><b>RU</b> · <a href="en.html">EN</a></span></div>
 </div></nav>
 
 <div class="wrap">
@@ -170,7 +204,7 @@ section{padding-top:72px}
 <div class="plat">
 <input type="radio" name="os" id="w" checked><input type="radio" name="os" id="m"><input type="radio" name="os" id="l">
 <div class="os"><label for="w">Windows</label><label for="m">macOS<small>скоро</small></label><label for="l">Linux<small>скоро</small></label></div>
-<div class="pane pw"><a class="btn" href="https://github.com/shmudivel1-hue/skazal/releases/latest/download/Skazal-Setup.exe">Скачать для Windows</a><span class="meta">Windows 10 и 11 · ~270 МБ · бесплатно</span></div>
+<div class="pane pw"><a class="btn" href="https://github.com/shmudivel1-hue/skazal/releases/latest/download/Skazal-Setup.exe">Скачать для Windows</a><span class="meta">Windows 10 и 11 · ~185 МБ · бесплатно</span></div>
 <div class="pane pm"><a class="btn" href="https://t.me/skazal_support_bot" target="_blank" rel="noopener">Узнать о выходе в Telegram</a><span class="meta">macOS — следующая на очереди</span></div>
 <div class="pane pl"><a class="btn" href="https://t.me/skazal_support_bot" target="_blank" rel="noopener">Узнать о выходе в Telegram</a><span class="meta">Linux — после macOS</span></div>
 </div>
@@ -205,11 +239,19 @@ section{padding-top:72px}
 </section>
 
 <section id="how">
-<div class="c"><h2>Как это работает</h2><p class="lead">Всего одна клавиша — правый Ctrl.</p></div>
+<div class="c"><h2>Как это работает</h2><p class="lead">Одна клавиша — правый Ctrl. Сменить её можно в меню значка «Сказал» у часов: правый Alt, Caps Lock, Scroll Lock или Pause.</p></div>
 <div class="how">
-<div class="g"><span class="num">1</span><div class="ks"><kbd>Right Ctrl</kbd></div><h3>Держите и говорите</h3><p>Отпустили — текст напечатан там, где стоит курсор.</p></div>
-<div class="g"><span class="num">2</span><div class="ks"><kbd>Right Ctrl</kbd><kbd>Right Ctrl</kbd></div><h3>Дважды — долгая запись</h3><p>Говорите без перерыва. Одно нажатие отправляет готовый кусок.</p></div>
-<div class="g"><span class="num">3</span><div class="ks"><kbd>Right Ctrl</kbd><kbd>Right Ctrl</kbd></div><h3>Ещё дважды — стоп</h3><p>Запись остановится.</p></div>
+<div class="g"><span class="num">1</span><div class="ks"><kbd>Right Ctrl</kbd><em>держать</em></div><h3>Держите и говорите</h3><p>Зажмите правый Ctrl и говорите. Отпустили — текст вставлен туда, где стоит курсор.</p></div>
+<div class="g"><span class="num">2</span><div class="ks"><kbd>Right Ctrl</kbd><kbd>Right Ctrl</kbd></div><h3>Дважды — непрерывная запись</h3><p>Два быстрых нажатия — запись идёт без удержания, руки свободны. На плашке написано «непрерывная».</p></div>
+<div class="g"><span class="num">3</span><div class="ks"><kbd>Right Ctrl</kbd></div><h3>Одно нажатие — вставить кусок</h3><p>Во время непрерывной записи короткое нажатие вставляет сказанное с прошлого нажатия. Запись идёт дальше, таймер начинается заново.</p></div>
+<div class="g"><span class="num">4</span><div class="ks"><kbd>Right Ctrl</kbd><kbd>Right Ctrl</kbd></div><h3>Ещё дважды — стоп</h3><p>Запись выключается, и весь текст этой записи вставляется одним блоком — все куски по порядку.</p></div>
+<div class="g"><span class="num">5</span><div class="ks"><kbd>Right Ctrl</kbd><em>коротко</em></div><h3>Случайное нажатие — ничего</h3><p>Одно короткое нажатие без записи ничего не записывает и не вставляет.</p></div>
+<div class="g"><span class="num">6</span><div class="ks"><kbd>Right Ctrl</kbd><em>+</em><kbd>C</kbd></div><h3>С другой клавишей — как обычно</h3><p>Правый Ctrl + C, + V и другие сочетания работают как всегда, записи не будет.</p></div>
+</div>
+<p class="keynote">Пока идёт запись, внизу справа горит плашка с красной точкой и таймером, значок у часов красный. Точки, запятые и заглавные буквы ставятся сами. Нажимать Enter после вставки можно включить в меню значка (по умолчанию выключено).</p>
+<div class="howx">
+<div class="shot"><img src="img/overlay-hold.png" alt="Удержание: плашка с таймером" loading="lazy"><p>Удержание: плашка с таймером</p></div>
+<div class="shot"><img src="img/overlay-continuous.png" alt="Непрерывная запись" loading="lazy"><p>Непрерывная запись</p></div>
 </div>
 <div class="facts">
 <p>Модель GigaAM v4 работает прямо на компьютере</p>
@@ -233,15 +275,15 @@ section{padding-top:72px}
 </section>
 
 <section id="install">
-<div class="c"><h2>Установка — три шага</h2></div>
-<div class="steps">
-<div class="st"><div class="n">1</div><h3>Скачайте</h3><p>Установщик около 270 МБ.</p></div>
-<div class="st"><div class="n">2</div><h3>Запустите</h3><p>Может появиться синее окно Windows — это нормально.</p></div>
-<div class="st"><div class="n">3</div><h3>Говорите</h3><p>Зажмите правый Ctrl в любом окне.</p></div>
-</div>
-<div class="tip">
-<svg viewBox="0 0 48 48"><path d="M24 3l18 7v12c0 12-8 20-18 23C14 42 6 34 6 22V10z" fill="#3b6fb6"/><path d="M24 14v12M24 32v1" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
-<p><b>Синее окно SmartScreen</b> бывает один раз. Нажмите «Подробнее», потом «Выполнить в любом случае».</p>
+<div class="c"><h2>Установка — пошагово</h2><p class="lead">Около двух минут, права администратора не нужны.</p></div>
+<div class="isteps">
+<div class="is"><div class="tx"><div class="n">1</div><h3>Скачайте установщик</h3><p>Файл <b>Skazal-Setup.exe</b>, около 185 МБ. Если браузер переспросит, сохранять ли файл, — выберите <b>«Сохранить»</b>.</p><a class="btn" href="https://github.com/shmudivel1-hue/skazal/releases/latest/download/Skazal-Setup.exe">Скачать для Windows</a></div><div></div></div>
+<div class="is"><div class="tx"><div class="n">2</div><h3>Синее окно — нажмите «Подробнее»</h3><p>Откройте скачанный файл. Windows покажет синее окно <b>«Система Windows защитила ваш компьютер»</b>: у бесплатной программы пока нет платной цифровой подписи. Это нормально — нажмите <b>«Подробнее»</b>.</p></div><div><div class="ss" role="img" aria-label="Система Windows защитила ваш компьютер"><span class="x">✕</span><div class="in"><h4>Система Windows защитила ваш компьютер</h4><p>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неизвестного приложения. Запуск этого приложения может подвергнуть ваш компьютер риску.</p><p><span class="lnk hl">Подробнее</span></p></div><div class="bar"><span class="b">Не выполнять</span></div></div></div></div>
+<div class="is"><div class="tx"><div class="n">3</div><h3>Нажмите «Выполнить в любом случае»</h3><p>Внизу появится кнопка <b>«Выполнить в любом случае»</b> — нажмите её. Если вместо синего окна будет «Открыть файл — предупреждение системы безопасности», нажмите <b>«Запустить»</b>.</p></div><div><div class="ss" role="img" aria-label="Система Windows защитила ваш компьютер"><span class="x">✕</span><div class="in"><h4>Система Windows защитила ваш компьютер</h4><p>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неизвестного приложения. Запуск этого приложения может подвергнуть ваш компьютер риску.</p><p class="kv">Приложение: Skazal-Setup.exe</p><p class="kv">Издатель: Неизвестный издатель</p></div><div class="bar"><span class="b hl">Выполнить в любом случае</span><span class="b">Не выполнять</span></div></div></div></div>
+<div class="is"><div class="tx"><div class="n">4</div><h3>Примите лицензию</h3><p>Отметьте <b>«Я принимаю условия соглашения»</b> (лицензия MIT) и нажмите <b>«Далее»</b>. Установка начнётся сразу.</p></div><div><img src="img/install-3-license.png" alt="Лицензия в установщике" loading="lazy"></div></div>
+<div class="is"><div class="tx"><div class="n">5</div><h3>Подождите около минуты</h3><p>Программа ставится только для вас, окна «Разрешить вносить изменения» не будет.</p></div><div><img src="img/install-4-progress.png" alt="Идёт установка" loading="lazy"></div></div>
+<div class="is"><div class="tx"><div class="n">6</div><h3>Нажмите «Завершить»</h3><p>Галочка <b>«Запустить «Сказал»»</b> уже стоит — просто нажмите <b>«Завершить»</b>. Дальше «Сказал» запускается сам при входе в Windows.</p></div><div><img src="img/install-5-finish.png" alt="Последний шаг установки" loading="lazy"></div></div>
+<div class="is"><div class="tx"><div class="n">7</div><h3>Готово — говорите</h3><p>Появится уведомление <b>«Сказал работает»</b>, а у часов — синий значок микрофона (Windows часто прячет его под стрелку <b>^</b>). Меню — правой кнопкой по значку. Зажмите правый Ctrl в любом окне и скажите первую фразу.</p><p>Текст не появляется? Параметры → Конфиденциальность и защита → Микрофон: включите доступ к микрофону для классических приложений.</p></div><div><img src="img/install-6-ready.png" alt="Уведомление после запуска" loading="lazy"></div></div>
 </div>
 </section>
 
@@ -283,7 +325,7 @@ section{padding-top:72px}
 </div>
 </section></div>
 
-<style>.contact{padding:56px 0 32px;text-align:center}.contact h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:0 0 10px}.contact p{margin:0 0 22px;opacity:.75}.cbtn{display:inline-flex;align-items:center;gap:10px;margin:6px;padding:14px 22px;border-radius:16px;font-weight:800;text-decoration:none;border:2px solid #2b2118;color:#2b2118;background:#fff8e6}.cbtn.tg{background:#2b2118;color:#fff8e6}.cbtn svg{width:22px;height:22px}</style><section class="contact" id="contact"><div class="wrap"><h2>Связаться</h2><p>Вопрос, ошибка или идея — пишите. Хотите помочь с кодом — добро пожаловать на GitHub.</p><a class="cbtn" style="background:#e0452b;border-color:#e0452b;color:#fff" href="https://t.me/skazal_support_bot?start=donate" target="_blank" rel="noopener" title="Бот спросит сумму и удобный способ (Kaspi, Alipay, крипта) и пришлёт реквизиты лично.">❤ Поддержать проект</a><a class="cbtn tg" href="https://t.me/skazal_support_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg>Написать в Telegram</a><a class="cbtn" href="https://github.com/shmudivel1-hue/skazal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Код и ошибки на GitHub</a></div></section>
-<footer><div class="wrap"><span>© 2026 Сказал</span><span>Windows — сейчас · macOS и Linux — скоро</span></div></footer>
+<style>.contact{padding:56px 0 32px;text-align:center}.contact h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:0 0 10px}.contact p{margin:0 0 22px;opacity:.75}.cbtn{display:inline-flex;align-items:center;gap:10px;margin:6px;padding:14px 22px;border-radius:16px;font-weight:800;text-decoration:none;border:2px solid #2b2118;color:#2b2118;background:#fff8e6}.cbtn.tg{background:#2b2118;color:#fff8e6}.cbtn svg{width:22px;height:22px}</style><section class="contact" id="contact"><div class="wrap"><h2>Связаться</h2><p>Вопрос, ошибка или идея — пишите в Telegram.</p><a class="cbtn" style="background:#e0452b;border-color:#e0452b;color:#fff" href="https://t.me/skazal_support_bot?start=donate" target="_blank" rel="noopener" title="Бот спросит сумму и удобный способ (Kaspi, Alipay, крипта) и пришлёт реквизиты лично.">❤ Поддержать проект</a><a class="cbtn tg" href="https://t.me/skazal_support_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg>Написать в Telegram</a></div></section>
+<footer><div class="foss"><span><b>Сказал — открытый проект (open source).</b> Весь код открыт по лицензии MIT: его может проверить, собрать и улучшить любой.</span><a class="ghl" href="https://github.com/shmudivel1-hue/skazal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Код на GitHub</a></div><div class="wrap"><span>© 2026 Сказал</span><span>Windows — сейчас · macOS и Linux — скоро</span></div></footer>
 </body>
 </html>
