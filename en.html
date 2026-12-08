@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayin — talk instead of typing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6ea;--card:#fffdf8;--ink:#2b2118;--mute:#6b5c4f;--o:#ef6c3e;--od:#c8481a;--o2:#ffd9c4;--t:#2f8f83;--td:#1f6b62;--t2:#cfeee8;--facts-ink:#2f4f4a;--y:#ffc94d;--line:#f0e2cf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--od);text-decoration:none}
+svg{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,246,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--ink);flex:none}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:clamp(10px,1.4vw,22px);font-weight:700;font-size:15px}
+.links a{color:var(--mute);white-space:nowrap}
+.links a:hover{color:var(--ink)}
+.navr{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
+.ico{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:99px;border:2px solid var(--line);background:#fff;color:var(--ink);flex:none}
+.ico:hover{background:var(--ink);color:#fff8e6}
+.en{color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:10px 6px}
+.dl{background:var(--od);color:#fff;border-radius:12px;padding:10px 18px;font-weight:900;font-size:15px;white-space:nowrap}
+.dl:hover,.btn:hover{background:#b53f15}
+.hero>*{min-width:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:56px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:4px 14px 4px 10px;font-weight:800;font-size:14px;color:var(--mute);margin-bottom:20px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--t)}
+h1{font-size:clamp(40px,5.4vw,68px);line-height:1.06;font-weight:900;letter-spacing:-.02em}
+h1 mark{background:linear-gradient(transparent 62%,var(--o2) 62%);color:inherit}
+.sub{font-size:20px;color:var(--mute);margin:20px 0 26px;max-width:480px}
+.plat>input{position:absolute;opacity:0;pointer-events:none}
+.os{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.os label{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.os label small{font-weight:800;font-size:12px;background:var(--t2);color:var(--td);border-radius:99px;padding:1px 8px;margin-left:6px}
+#w:checked~.os [for=w],#m:checked~.os [for=m],#l:checked~.os [for=l]{border-color:var(--ink);color:var(--ink)}
+.plat>input:focus-visible~.os label{outline:2px solid var(--o2)}
+.pane{display:none;flex-direction:column;gap:12px;align-items:flex-start}
+#w:checked~.pw,#m:checked~.pm,#l:checked~.pl{display:flex}
+.btn{display:inline-block;background:var(--od);color:#fff;font-weight:900;font-size:19px;padding:16px 30px;border-radius:16px;box-shadow:0 5px 0 #96330f;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #96330f}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none;padding:14px 28px}
+.btn.ghost:hover{background:var(--ink);color:#fff8e6}
+.btn.alt{background:var(--td);box-shadow:0 5px 0 #154e47}
+.btn.alt:hover{background:#185950}
+.meta{font-size:14px;color:var(--mute);font-weight:700}
+.demo{position:relative;width:100%;max-width:560px;margin-left:auto}
+.demo:before{content:"";position:absolute;inset:-22px -26px -26px 30px;background:#ffe3cf;border-radius:44px;transform:rotate(2deg);z-index:0}
+.tabs{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs span{font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px;background:#fff;border:2px solid var(--line);color:var(--mute);transition:.25s}
+.tabs span.on{background:var(--ink);border-color:var(--ink);color:#fff8e6}
+.win{position:relative;z-index:1;background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:0 10px 0 var(--ink);overflow:hidden}
+.demo .bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:2px solid var(--line);background:var(--card)}
+.demo .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.demo .bar b{margin-left:8px;font-size:14px;font-weight:800;color:var(--mute)}
+.doc{padding:20px 22px 22px;height:186px;display:flex;flex-direction:column;gap:12px}
+.ctx{font-size:14px;font-weight:700;color:var(--mute);background:var(--bg);border-radius:12px;padding:8px 12px;align-self:flex-start;max-width:100%}
+.field{flex:1;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:800;font-size:19px;line-height:1.4;transition:border-color .2s}
+.demo.rec .field{border-color:var(--o)}
+.caret{display:inline-block;width:3px;height:1.1em;background:var(--o);border-radius:2px;margin-left:2px;vertical-align:-.18em;animation:blink 1s steps(1) infinite}
+.ctl{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--ink);color:#fff8e6}
+.key{flex:none;font-weight:900;font-size:14px;background:#fff;color:var(--ink);border-radius:10px;padding:7px 12px;box-shadow:0 4px 0 #8f7f70;transition:.12s}
+.demo.rec .key{transform:translateY(3px);box-shadow:0 1px 0 #8f7f70;background:var(--y)}
+.wave{display:flex;align-items:center;gap:3px;height:26px;flex:none}
+.wave i{width:4px;height:6px;border-radius:2px;background:#6b5c4f}
+.demo.rec .wave i{background:var(--o);animation:wv .7s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.1s!important}.wave i:nth-child(3){animation-delay:.25s!important}.wave i:nth-child(4){animation-delay:.05s!important}.wave i:nth-child(5){animation-delay:.3s!important}.wave i:nth-child(6){animation-delay:.15s!important}.wave i:nth-child(7){animation-delay:.35s!important}
+.stat{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.stat i{width:9px;height:9px;border-radius:50%;background:#7fd6c9}
+.demo.rec .stat i{background:#ff5a4d;animation:blink .9s steps(1) infinite}
+.demo.busy .stat i{background:var(--y)}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#fff;border:2px solid var(--line);border-radius:22px;margin-top:28px}
+.trust a,.trust div{display:flex;align-items:center;gap:12px;padding:18px 20px;color:var(--ink);border-left:2px solid var(--line)}
+.trust>:first-child{border-left:0}
+.trust svg{width:34px;height:34px;flex:none}
+.trust b{color:var(--ink);display:block;font-weight:900;font-size:16px;line-height:1.25}
+.trust span{display:block;font-size:13px;font-weight:700;color:var(--mute);line-height:1.3}
+section{padding-top:92px}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:900;line-height:1.12;letter-spacing:-.01em}
+.c{text-align:center;max-width:680px;margin:0 auto}
+.lead{color:var(--mute);font-size:19px;margin-top:10px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.bx{background:#fff;border:2px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column}
+.bx.w3{grid-column:span 3}
+.bx h3{font-size:21px;font-weight:900;line-height:1.25}
+.bx p{font-size:15px;color:var(--mute);margin-top:6px}
+.bx .v{margin-bottom:18px;min-height:56px;display:flex;align-items:center}
+.speed{width:100%;display:grid;gap:8px;font-weight:800;font-size:13px;color:var(--mute)}
+.speed div{display:flex;align-items:center;gap:10px}
+.speed em{font-style:normal;width:88px;flex:none}
+.speed i{height:14px;border-radius:7px;background:var(--o2);flex:1}
+.speed .f i{flex:0 0 8.2%;background:var(--o)}
+.speed b{color:var(--ink);flex:none;width:44px}
+.mix{font-weight:900;font-size:18px;line-height:1.45}
+.mix u{text-decoration:none;background:var(--t2);border-radius:6px;padding:0 5px}
+.mix s{text-decoration:none;color:var(--od)}
+.big{font-weight:900;font-size:44px;line-height:1;letter-spacing:-.02em}
+.big small{font-size:18px;color:var(--mute);margin-left:6px;letter-spacing:0}
+.dict{display:flex;flex-wrap:wrap;gap:6px;font-weight:800;font-size:14px}
+.dict span{border-radius:99px;padding:3px 12px;background:var(--bg);border:2px solid var(--line)}
+.dict span.x{text-decoration:line-through;color:var(--mute)}
+.dict span.ok{background:var(--t2);border-color:var(--t2);color:var(--td)}
+.rp{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:99px;padding:8px 16px 8px 12px;font-weight:800;font-size:15px}
+.rp i{width:10px;height:10px;border-radius:50%;background:#ff5a4d}
+.tray{display:flex;gap:10px;align-items:center}
+.tray .tb{width:40px;height:40px;border-radius:12px;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center}
+.tray .tb.a{background:var(--o);border-color:var(--o)}
+.tray svg{width:22px;height:22px}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.g{border-radius:24px;padding:28px;background:#fff;border:2px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;align-content:start}
+.g .num{grid-row:span 3;width:44px;height:44px;border-radius:50%;background:var(--t2);color:var(--td);font-weight:900;font-size:20px;display:grid;place-items:center}
+.ks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;font-weight:800;font-size:13px;color:var(--mute)}
+kbd{font:900 13px Nunito,"Segoe UI",sans-serif;border:2px solid var(--ink);border-radius:9px;padding:4px 9px;box-shadow:0 3px 0 var(--ink);background:#fff;color:var(--ink)}
+.g h3{font-size:21px;font-weight:900;line-height:1.25}
+.g p{font-size:15px;color:var(--mute)}
+.open{background:var(--ink);color:#fff6ea;border-radius:32px;padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.open h2{color:#fff}
+.open .txt p{font-size:18px;color:#e9dccb;margin-top:14px}
+.open .txt p b{color:var(--y)}
+.open .txt .btn{margin-top:26px;font-size:17px;padding:13px 24px;border-color:#fff6ea;color:#fff6ea;display:inline-flex;align-items:center;gap:10px}
+.open .txt .btn:hover{background:#fff6ea;color:var(--ink)}
+.open .txt .btn svg{width:20px;height:20px}
+.pts{display:grid;gap:12px}
+.pt{background:#3a2e24;border-radius:20px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.pt svg{width:38px;height:38px;flex:none}
+.pt b{display:block;font-weight:900;font-size:18px;color:#fff;line-height:1.3}
+.pt span{display:block;font-size:15px;color:#d9cab7;line-height:1.45;margin-top:2px}
+.pt a{color:var(--y);text-decoration:underline;text-underline-offset:3px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.st{background:#fff;border:2px solid var(--line);border-radius:24px;padding:24px}
+.st .n{width:40px;height:40px;border-radius:50%;background:var(--o2);color:#a83a12;font-weight:900;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+.st h3{font-size:19px;font-weight:900}
+.st p{font-size:15px;color:var(--mute)}
+.road{display:flex;align-items:flex-start;justify-content:space-between;margin-top:44px;position:relative;gap:12px}
+.road:before{content:"";position:absolute;left:12%;right:12%;top:36px;border-top:4px dashed #e3cfb4}
+.rs{flex:1;text-align:center;position:relative}
+.rs .dot{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:#fff;border:3px solid var(--line)}
+.rs.on .dot{background:var(--o);border-color:var(--o)}
+.rs h3{font-weight:900;font-size:20px}
+.rs p{color:var(--mute);font-size:15px}
+.pro{background:var(--card);border:3px dashed #e3cfb4;border-radius:28px;padding:32px 36px;display:grid;grid-template-columns:1fr 1.25fr auto;gap:32px;align-items:center}
+.pro h2{font-size:clamp(28px,3.4vw,36px)}
+.soon{display:inline-block;background:var(--y);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:900;vertical-align:middle;transform:rotate(-3deg);margin-left:8px;letter-spacing:0}
+.pro>div>p{font-size:16px;color:var(--mute);margin-top:8px}
+.pro ul{list-style:none;display:grid;gap:12px}
+.pro li{display:flex;gap:12px;align-items:center;font-weight:700;font-size:16px;line-height:1.35}
+.pro li svg{flex:none;width:36px;height:36px}
+.pact{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.pact .btn{font-size:17px}
+.pact span{font-size:14px;font-weight:700;color:var(--mute);max-width:240px;text-wrap:balance}
+.team{background:var(--t2);border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.team .lead{max-width:600px;color:#2f4f4a}
+.tlist{list-style:none;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.tlist li{padding-left:32px;position:relative;font-size:15px;color:#2f4f4a}
+.tlist li b{display:block;font-size:17px;font-weight:900;color:var(--ink)}
+.tlist li:before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--td);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
+.tact{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.tact svg{width:170px}
+.tnote{font-size:14px;font-weight:700;color:#2f4f4a;max-width:230px}
+.faq{max-width:760px;margin:36px auto 0;display:grid;gap:12px}
+details{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 22px}
+summary{font-weight:900;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--od);font-size:24px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{color:var(--mute);margin-top:8px}
+.cta{text-align:center;background:#ffe3cf;border-radius:32px;padding:60px 24px}
+.cta p{color:var(--mute);font-weight:700;margin-top:8px}
+.cta .btn{margin-top:26px}
+.contact{text-align:center}
+.contact p{color:var(--mute);margin:10px auto 24px;max-width:560px}
+.cbtns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.cbtn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:16px;font-weight:800;border:2px solid var(--ink);color:var(--ink);background:#fff;line-height:1.3}
+.cbtn:hover{background:var(--ink);color:#fff8e6}
+.cbtn.tg{background:var(--ink);color:#fff8e6}
+.cbtn.tg:hover{background:#463a2f}
+.cbtn svg{width:22px;height:22px;flex:none}
+.cbtn.heart svg{color:var(--od)}
+.cbtn.heart:hover svg{color:#ff9a78}
+footer{margin-top:92px;padding:28px 0 40px;border-top:2px dashed var(--line);font-weight:700;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+footer div{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--ink)}
+@keyframes blink{50%{opacity:0}}
+@keyframes wv{0%,100%{height:6px}50%{height:24px}}
+@media(max-width:1060px){.links{display:none}}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:44px;padding-top:36px}.demo{margin:0 auto}.bento{grid-template-columns:1fr 1fr}.bx,.bx.w3{grid-column:span 1}.open{grid-template-columns:1fr;padding:36px 28px;gap:28px}.team{grid-template-columns:1fr;padding:36px 28px;gap:28px}.tact{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left}.tact svg{display:none}.pro{grid-template-columns:1fr;gap:22px}.pact{align-items:flex-start;text-align:left}}
+@media(max-width:600px){
+.wrap{padding:0 16px}
+nav .wrap{height:60px;gap:8px}
+.logo{font-size:20px}
+.ico{display:none}
+.navr{gap:6px}
+.dl{padding:11px 16px}
+.hero{padding:28px 0 24px;gap:40px}
+.sub{font-size:18px}
+.os label{padding:6px 11px;font-size:14px}
+.os label small{margin-left:4px;padding:1px 6px}
+.pane .btn{width:100%}
+.demo:before{inset:-14px -8px -18px 8px;border-radius:32px}
+.doc{padding:16px;height:182px}
+.field{font-size:17px}
+.ctl{padding:12px 14px;gap:10px}
+.wave i:nth-child(n+6){display:none}
+.stat{font-size:14px}
+.trust{grid-template-columns:1fr}
+.trust>*{border-left:0!important;border-top:2px solid var(--line)}
+.trust>:first-child{border-top:0}
+section{padding-top:68px}
+.bento,.how,.steps{grid-template-columns:1fr}
+.bx{padding:22px}
+.g{padding:22px;gap:6px 14px}
+.open{padding:30px 20px;border-radius:26px}
+.road{flex-direction:column;gap:20px}
+.road:before{left:36px;right:auto;top:20px;bottom:20px;border-top:0;border-left:4px dashed #e3cfb4}
+.rs{display:flex;gap:16px;align-items:center;text-align:left}
+.rs .dot{margin:0;flex:none}
+.team{padding:28px 20px;border-radius:26px}
+.tlist{grid-template-columns:1fr}
+.pro{padding:24px 20px}
+.tact .btn,.pact .btn,.cta .btn{width:100%}
+.pact{align-items:stretch}
+.pact span,.tnote{max-width:none}
+.cta{padding:44px 20px;border-radius:26px}
+.cbtns{flex-direction:column;align-items:stretch}
+.cbtn{justify-content:center}
+footer{margin-top:68px}
+}
+@media(max-width:370px){
+.wrap{padding:0 14px}
+.logo{font-size:18px;gap:8px}
+.logo svg{width:30px;height:30px}
+.dl{padding:10px 12px;font-size:14px}
+.en{padding:10px 4px}
+h1{font-size:36px}
+.os label{padding:5px 9px;font-size:13px}
+.os label small{font-size:11px;padding:1px 5px}
+.tabs span{font-size:12px;padding:3px 10px}
+.btn{font-size:17px;padding:14px 18px}
+.field{font-size:16px}
+.ctl{gap:8px;padding:12px}
+.key{font-size:13px;padding:6px 9px}
+.wave i:nth-child(n+5){display:none}
+.stat{font-size:13px}
+.big{font-size:38px}
+.open,.team,.pro{padding-left:16px;padding-right:16px}
+}
+.tgtop{display:inline-flex;align-items:center;gap:8px;background:#1475a4;color:#fff;border-radius:99px;padding:9px 16px 9px 12px;font-weight:800;font-size:14px;white-space:nowrap;flex:none}
+.tgtop:hover{background:#0e6490}
+.tgtop svg{flex:none}
+.bx .v .lk{width:56px;height:56px}
+.ks em{font-style:normal;font-weight:800;font-size:13px;color:var(--mute)}
+.keynote{max-width:760px;margin:22px auto 0;text-align:center;font-size:16px;color:var(--mute)}
+.keynote b{color:var(--ink)}
+.keynote kbd,.is kbd{border-radius:8px;padding:1px 7px;box-shadow:0 2px 0 var(--ink)}
+.howx{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.shot{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;text-align:center}
+.shot figcaption{font-size:14px;color:var(--mute);margin-top:10px;font-weight:700}
+.indicator-example{min-height:132px;display:grid;place-items:center;border-radius:12px;background:var(--bg);padding:12px}
+.recording-indicator{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:10px 13px;border-radius:11px;background:#32353d;color:#f4f6fb;font-size:14px;font-weight:700}
+.recording-indicator .dot{width:9px;height:9px;background:#ff7272;border-radius:50%;flex:none}
+.recording-indicator .bars{display:flex;align-items:center;gap:3px;flex:none}
+.recording-indicator .bars i{width:3px;background:#f4f6fb;border-radius:2px;height:16px}
+.recording-indicator .bars i:nth-child(2n){height:23px}
+.recording-indicator .bars i:nth-child(3){height:19px}
+.recording-indicator time{font-variant-numeric:tabular-nums;font-weight:900;white-space:nowrap}
+.recording-indicator .mode{color:#dfe3ed;overflow-wrap:anywhere;text-align:left}
+.facts{margin-top:18px;background:var(--t2);border-radius:24px;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
+.facts p{font-size:16px;padding-left:28px;position:relative;color:var(--facts-ink)}
+.facts p:before{content:"✓";position:absolute;left:0;top:0;color:var(--td);font-weight:900}
+.isteps{display:grid;gap:18px;margin-top:40px}
+.is{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:24px;padding:26px 30px}
+.is>*{min-width:0}
+.is .n{width:40px;height:40px;border-radius:50%;background:var(--o2);color:#a83a12;font-weight:900;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+.is h3{font-size:21px;font-weight:900;line-height:1.25}
+.is .tx p{font-size:16px;color:var(--mute);margin-top:8px}
+.is .tx p b{color:var(--ink)}
+.is .tx .btn{font-size:17px;padding:13px 24px;margin-top:16px}
+.is img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(43,33,24,.16)}
+.install-shot{display:block;color:var(--od);text-align:center;font-size:15px;font-weight:800}
+.install-shot span{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.ss{background:#0a5fa8;color:#fff;font-family:"Segoe UI",system-ui,sans-serif;box-shadow:0 8px 24px rgba(43,33,24,.2);position:relative}
+.ss .x{position:absolute;right:16px;top:8px;font-size:18px;opacity:.85}
+.ss .in{padding:36px 30px 16px}
+.ss h4{font-weight:300;font-size:27px;line-height:1.2;margin-bottom:16px}
+.ss p{font-size:14px;line-height:1.5;margin:0 0 12px}
+.ss .lnk{text-decoration:underline;padding:2px 4px}
+.ss .kv{margin:2px 0}
+.ss .bar{border-top:1px solid rgba(255,255,255,.3);padding:14px 18px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ss .b{border:2px solid #fff;padding:6px 18px;font-size:14px;font-weight:600;white-space:nowrap}
+.hl{outline:4px solid var(--o);outline-offset:4px;border-radius:4px;box-shadow:0 0 0 9px rgba(239,108,62,.35)}
+.foss{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;margin:0 auto 26px;padding:0 20px;max-width:800px;font-size:15px;color:var(--mute)}
+.foss b{color:var(--ink)}
+footer .ghl{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:7px 16px;color:var(--ink);font-weight:800;background:#fff;text-decoration:none}
+footer .ghl:hover{background:var(--ink);color:#fff8e6}
+.ghl svg{width:18px;height:18px}
+@keyframes timer{0%,25%{content:"00:00"}26%,37%{content:"00:01"}38%,49%{content:"00:02"}50%,100%{content:"00:03"}}
+@media(max-width:980px){.bento{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.is,.howx{grid-template-columns:1fr;gap:18px}.is{padding:22px 20px}}
+@media(max-width:600px){.bento{grid-template-columns:1fr}.facts{grid-template-columns:1fr;padding:20px}.how{gap:14px}.tgtop{padding:8px 12px 8px 9px;font-size:13px}.ss .in{padding:30px 18px 12px}.ss h4{font-size:22px}}
+@media(max-width:420px){.tgtop span{display:none}.tgtop{padding:9px}}
+/* hv:css:start — ролики «Как это работает» */
+.hv{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.hv figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px}
+.hv figcaption{font-weight:900;font-size:16px;line-height:1.3;margin:2px 4px 10px;color:var(--ink);min-height:2.6em}
+@media(max-width:600px){.hv figcaption{min-height:0}}
+.video-preview{position:relative}
+.video-start{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:52px;height:52px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#2b2118;color:#fff;cursor:pointer}
+.video-start[hidden]{display:none}
+.video-start:focus-visible{outline:3px solid #ffc94d;outline-offset:3px}
+.hv figcaption small{font-weight:700;color:var(--mute);margin-left:6px}
+.hv video{display:block;width:100%;height:auto;border-radius:14px;background:#000;aspect-ratio:16/9}
+/* hv:css:end */
+/* wm:css:start — «Зачем два режима» */
+.wm{margin-top:44px;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:30px}
+.wm>h3{font-size:26px;font-weight:900;text-align:center;line-height:1.2}
+.wm h4{font-size:19px;font-weight:900;line-height:1.25}
+.wm kbd{display:inline-block;font:900 13px Nunito,sans-serif;border:2px solid var(--ink);border-radius:9px;padding:4px 9px;box-shadow:0 3px 0 var(--ink);background:#fff;white-space:nowrap}
+.wm-c1{--c:#ef6c3e;--ct:#ffd9c4}.wm-c2{--c:#2f8f83;--ct:#cfeee8}.wm-c3{--c:#3b6fb6;--ct:#dbe8fb}
+.wm-badge{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border-radius:10px;padding:5px 12px 5px 10px;font-weight:800;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wm-badge i{width:9px;height:9px;border-radius:50%;background:#ff4d4d;animation:blink .9s steps(1) infinite}
+.wm-badge u{text-decoration:none;font-weight:600;color:#cdbfb1}
+.wm-cur{display:inline-block;width:2px;height:1.15em;background:var(--o);border-radius:2px;vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+.wm-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.wm-p{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px;min-width:0;display:flex;flex-direction:column}
+.wm-p>p{font-size:15px;color:var(--mute);margin-top:12px}
+.wm-demo{background:var(--bg);border-radius:16px;margin-top:14px;padding:14px;min-height:132px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.wm-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:30px}
+.wm-row em{font-style:normal;font-weight:800;font-size:13px;color:var(--mute)}
+.wm-tag{flex-basis:100%;font-weight:900;font-size:13px}
+.wm-tag.no{color:#b3472a}.wm-tag.ok{color:var(--td)}
+.wm-hold kbd{animation:wmhk 6s infinite}
+.wm-hold .wm-badge{margin-left:auto;animation:wmhb 6s infinite}
+.wm-hold .wm-badge b:after{content:"00:03";animation:timer 6s infinite}
+.wm-box{background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px;min-height:44px}
+.wm-box span{animation:wmht 6s infinite}
+.wm-long .no~kbd{transform:translateY(3px);box-shadow:0 0 0 var(--ink);background:var(--y)}
+.wm-bar{flex:1;min-width:60px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.wm-bar i{display:block;height:100%;width:100%;background:var(--o);border-radius:5px;transform-origin:0 50%;animation:wmbar 6s linear infinite}
+@keyframes wmhk{0%,10%,58%,100%{transform:none;box-shadow:0 3px 0 var(--ink);background:#fff}12%,55%{transform:translateY(3px);box-shadow:0 0 0 var(--ink);background:var(--y)}}
+@keyframes wmhb{0%,11%,58%,100%{opacity:0}14%,55%{opacity:1}}
+@keyframes wmht{0%,57%{opacity:0}61%,96%{opacity:1}100%{opacity:0}}
+@keyframes wmbar{0%{transform:scaleX(0)}90%,100%{transform:scaleX(1)}}
+.wm-walk{margin-top:26px}
+.wm-walk>h4{text-align:center;font-size:21px}
+.wm-stage{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:center;background:var(--bg);border-radius:22px;padding:22px;margin-top:14px}
+.wm-left{min-width:0}
+.wm-top{display:none;align-items:center;gap:10px;flex-wrap:wrap;min-height:38px;margin-bottom:16px}
+.wm-top kbd{font-size:15px;padding:7px 13px;border-radius:11px;box-shadow:0 4px 0 var(--ink)}
+.wm-act{font-weight:800;font-size:14px;color:var(--mute)}
+.wm-top .wm-badge{margin-left:auto;opacity:0;transition:opacity .25s}
+.wm-tr{position:relative;margin:0 18px}
+.wm-marks{position:relative;height:34px}
+.wm-m{position:absolute;bottom:8px;transform:translateX(-50%);font:900 11px Nunito,sans-serif;border:2px solid var(--ink);border-radius:7px;padding:0 5px;background:#fff;box-shadow:0 2px 0 var(--ink);line-height:16px;transition:opacity .25s,transform .25s}
+.wm-m:after{content:"";position:absolute;left:50%;top:100%;margin:4px 0 0 -1px;width:2px;height:6px;background:var(--ink);border-radius:1px}
+.wm-line{display:flex;gap:3px;height:46px}
+.wm-seg{flex:1;min-width:0;border-radius:9px;background:var(--ct);position:relative}
+.wm-rv{position:absolute;inset:0}
+.wm-rv i{position:absolute;inset:5px 6px;background:repeating-linear-gradient(90deg,var(--c) 0 3px,transparent 3px 6px);clip-path:polygon(0 50%,5% 28%,11% 40%,18% 8%,26% 34%,34% 16%,43% 42%,52% 4%,60% 30%,69% 14%,78% 38%,87% 20%,94% 40%,100% 50%,94% 60%,87% 80%,78% 62%,69% 86%,60% 70%,52% 96%,43% 58%,34% 84%,26% 66%,18% 92%,11% 60%,5% 72%)}
+.wm-labs{display:flex;gap:3px;margin-top:8px}
+.wm-labs span{flex:1;min-width:0;text-align:center;font-weight:900;font-size:13px;white-space:nowrap;background:var(--ct);border-bottom:3px solid var(--c);border-radius:7px;padding:1px 2px;transition:opacity .25s}
+.wm-all{margin-top:8px;text-align:center;font-weight:900;font-size:13px;border:2px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;padding:3px 6px 4px;transition:opacity .3s}
+.wm-win{min-width:0;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);overflow:hidden}
+.wm-wt{display:flex;align-items:center;gap:5px;padding:8px 12px;border-bottom:2px solid var(--line);font-weight:800;font-size:13px;color:var(--mute)}
+.wm-wt i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.wm-wt span{margin-left:6px}
+.wm-msgs{display:flex;flex-direction:column;gap:8px;padding:12px}
+.wm-b{background:var(--ct);border-left:4px solid var(--c);border-radius:11px;padding:6px 11px 8px;font-size:14.5px;font-weight:700;line-height:1.4;transition:opacity .35s,transform .35s}
+.wm-b small{display:block;font-weight:900;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.wm-b.wm-ball{background:#fff;border:2px solid var(--ink)}
+.wm-ball span{background:var(--ct);border-bottom:2px solid var(--c);border-radius:4px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.wm-in{border:2px solid var(--line);border-radius:10px;padding:6px 11px;min-height:36px}
+.wm-fly{position:absolute;left:0;top:0;width:56px;height:20px;border-radius:99px;background:var(--c);border:2px solid var(--ink);opacity:0;pointer-events:none;z-index:3}
+.wm-fly.wm-fa{background:linear-gradient(90deg,#ef6c3e 0 33%,#2f8f83 33% 66%,#3b6fb6 66%)}
+.wm-cap{display:none;max-width:760px;margin:16px auto 0;text-align:center;font-size:17px;min-height:3.2em}
+.wm-cap b{font-weight:900}
+.wm-ctl{display:none;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wm-ctl button{font:800 14px Nunito,sans-serif;color:var(--ink);cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;min-height:34px}
+.wm-ctl button:hover{border-color:var(--ink)}
+.wm-ctl button:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.wm-ctl .wm-d{width:34px;padding:0;color:var(--mute)}
+.wm-ctl .wm-d[aria-current]{background:var(--o);border-color:var(--o);color:#1a0f08}
+.wm-ctl .wm-gap{width:6px}
+.wm-list{max-width:760px;margin:16px auto 0;padding-left:26px;font-size:15.5px}
+.wm-list li{margin-top:6px}
+.wm-list b{font-weight:900}
+.wm-rule{margin:24px auto 0;max-width:860px;background:#ffefc2;border:2px solid var(--y);border-radius:18px;padding:16px 22px;font-size:18px;font-weight:800;line-height:1.45;text-align:center}
+.wm-ex{margin:20px auto 0;max-width:860px}
+.wm-ex ul{list-style:none;margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wm-ex li{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14.5px;color:var(--mute)}
+.wm-ex li b{display:block;color:var(--ink);font-weight:900}
+.wm-on .wm-top{display:flex}.wm-on .wm-cap{display:block}.wm-on .wm-ctl{display:flex}.wm-on .wm-list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0}
+.wm-on .wm-rec .wm-top .wm-badge{opacity:1}
+.wm-on .wm-m{opacity:0;transform:translate(-50%,6px)}.wm-on .wm-m.on{opacity:1;transform:translateX(-50%)}
+.wm-on .wm-rv{clip-path:inset(0 100% 0 0)}.wm-on .wm-seg.on .wm-rv{clip-path:inset(0 0 0 0)}
+.wm-on .wm-labs span{opacity:.25}.wm-on .wm-labs span.on{opacity:1}
+.wm-on .wm-all{opacity:0}.wm-on .wm-all.on{opacity:1}
+.wm-on .wm-b{opacity:0;transform:translateY(8px)}.wm-on .wm-b.on{opacity:1;transform:none}
+.wm-key.t1{animation:wmt1 .5s}.wm-key.t2{animation:wmt2 .75s}
+.wm-seg.hit{animation:wmhit 1s}
+@keyframes wmt1{0%,100%{transform:none;box-shadow:0 4px 0 var(--ink);background:#fff}25%,65%{transform:translateY(4px);box-shadow:0 0 0 var(--ink);background:var(--y)}}
+@keyframes wmt2{0%,40%,52%,100%{transform:none;box-shadow:0 4px 0 var(--ink);background:#fff}12%,30%,62%,84%{transform:translateY(4px);box-shadow:0 0 0 var(--ink);background:var(--y)}}
+@keyframes wmhit{0%,100%{box-shadow:0 0 0 0 var(--c)}30%,60%{box-shadow:0 0 0 3px var(--c)}}
+.wm-m.wm-c1,.wm-m.wm-c2{background:var(--ct);border-color:var(--c)}
+@media(prefers-reduced-motion:reduce){.wm-hold .wm-badge{display:none}}
+@media(max-width:820px){.wm-two,.wm-stage,.wm-ex ul{grid-template-columns:1fr}.wm-stage{gap:18px}}
+@media(max-width:600px){.wm{padding:20px 12px;border-radius:24px}.wm>h3{font-size:23px}.wm-p{padding:16px}.wm-stage{padding:14px 12px}.wm-tr{margin:0 14px}.wm-labs span{font-size:12px}.wm-cap{font-size:16px;min-height:6.4em}.wm-rule{font-size:16px;padding:14px 16px}.wm-walk>h4{font-size:19px}.wm-ctl{gap:6px}.wm-ctl .wm-d{width:32px}.wm-on .wm-top{min-height:112px;align-content:flex-start}.wm-cap{min-height:8em}.wm-on .wm-walk{display:flex;flex-direction:column}.wm-walk>h4{order:0}.wm-on .wm-cap{order:1;margin:8px auto 12px}.wm-stage{order:2}.wm-ctl{order:3}}
+/* wm:css:end */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Offline demo and single-scene examples */
+.visually-hidden, .usecase-picker > input {
+  position:absolute;
+  inline-size:1px;
+  block-size:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+  margin:0;
+}
+.hero h1 mark {font-size:.74em}
+.demo-offline {
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:fit-content;
+  margin-bottom:14px;
+  padding:7px 13px;
+  border-radius:99px;
+  background:var(--t2);
+  color:var(--td);
+  font-weight:900;
+}
+.demo-offline svg {flex:none; animation:offline-icon .55s ease-out both}
+.demo-paste, .usecase-text {animation:paste-appear .42s ease-out both}
+.demo-paste {animation-delay:.6s}
+@keyframes offline-icon {
+  from {transform:scale(1.4)}
+  to {transform:none}
+}
+@keyframes paste-appear {
+  from {opacity:0; transform:translateY(5px)}
+  to {opacity:1; transform:none}
+}
+.usecase-picker {
+  min-inline-size:0;
+  width:min(100%, 810px);
+  margin:24px auto 0;
+  border:0;
+}
+.usecase-choices {display:flex; flex-wrap:wrap; justify-content:center; gap:8px}
+.usecase-choices label {
+  padding:7px 13px;
+  border:2px solid var(--line);
+  border-radius:999px;
+  background:var(--card);
+  color:var(--mute);
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+}
+#usecase-1:checked ~ .usecase-choices label[for="usecase-1"],
+#usecase-2:checked ~ .usecase-choices label[for="usecase-2"],
+#usecase-3:checked ~ .usecase-choices label[for="usecase-3"],
+#usecase-4:checked ~ .usecase-choices label[for="usecase-4"],
+#usecase-5:checked ~ .usecase-choices label[for="usecase-5"] {
+  border-color:var(--td);
+  background:var(--t2);
+  color:var(--td);
+}
+#usecase-1:focus-visible ~ .usecase-choices label[for="usecase-1"],
+#usecase-2:focus-visible ~ .usecase-choices label[for="usecase-2"],
+#usecase-3:focus-visible ~ .usecase-choices label[for="usecase-3"],
+#usecase-4:focus-visible ~ .usecase-choices label[for="usecase-4"],
+#usecase-5:focus-visible ~ .usecase-choices label[for="usecase-5"] {
+  outline:2px solid var(--td);
+  outline-offset:3px;
+}
+.usecase-scene {
+  display:none;
+  min-height:224px;
+  margin:14px 0 0;
+  padding:clamp(16px, 4vw, 32px);
+  border:2px solid var(--line);
+  border-radius:22px;
+  background:var(--card);
+}
+#usecase-1:checked ~ .usecase-scenes figure:nth-child(1),
+#usecase-2:checked ~ .usecase-scenes figure:nth-child(2),
+#usecase-3:checked ~ .usecase-scenes figure:nth-child(3),
+#usecase-4:checked ~ .usecase-scenes figure:nth-child(4),
+#usecase-5:checked ~ .usecase-scenes figure:nth-child(5) {display:block}
+.usecase-window {
+  width:min(100%, 530px);
+  margin-inline:auto;
+  border:2px solid var(--line);
+  border-radius:14px;
+  background:var(--bg);
+  overflow:hidden;
+}
+.usecase-app {
+  padding:8px 15px;
+  border-bottom:2px solid var(--line);
+  font-size:14px;
+  font-weight:800;
+  color:var(--mute);
+}
+.usecase-text {
+  min-height:82px;
+  padding:16px;
+  font-size:clamp(16px, 2.5vw, 22px);
+  font-weight:800;
+  text-wrap:pretty;
+}
+.usecase-text code {
+  display:inline-block;
+  padding:1px 5px;
+  border-radius:5px;
+  background:var(--t2);
+  color:var(--td);
+  font-size:.74em;
+}
+.usecase-scene figcaption {margin-top:14px; text-align:center; font-weight:700; text-wrap:balance}
+.wm-guide {margin-top:16px}
+.wm-guide summary, .ready-help summary {width:fit-content; color:var(--od); font-weight:900; cursor:pointer}
+
+/* Installation step 7, adapted from the three approved scenes */
+.is.is-ready {display:block}
+.ready-tiles {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+.ready-tiles figure {min-width:0}
+.ready-tiles svg {
+  width:100%;
+  height:auto;
+  border:2px solid var(--line);
+  border-radius:14px;
+  background:var(--bg);
+}
+.ready-tiles svg text {font-family:Nunito,"Segoe UI",system-ui,sans-serif}
+.ready-tiles .tk {font-size:10px; fill:#2b2118}
+.ready-tiles .lb {font-size:11px; font-weight:800; fill:#2b2118}
+.ready-tiles .em {font-size:11px; font-weight:800; fill:#6b5c4f}
+.ready-tiles .bars rect {fill:#fff}
+.ready-tiles .ring {fill:none; stroke:var(--o); stroke-width:2.5}
+.ready-tiles .sb, .ready-tiles .rec, .ready-tiles .fl, .ready-tiles .c0 {opacity:0}
+.ready-tiles figcaption {margin-top:8px; font-weight:800; line-height:1.35}
+.ready-help {margin-top:18px}
+.ready-help p {margin-top:6px; color:var(--mute)}
+.ready-in-view .ready-tray .sa {animation:tray-visible 2.4s step-end both}
+.ready-in-view .ready-tray .sb {animation:tray-hidden 2.4s step-end both}
+.ready-in-view .ready-tray .chev {animation:tray-arrow 2.4s step-end both}
+.ready-in-view .ready-tray .ring {animation:tray-ring .75s ease-out 3 both}
+.ready-in-view .ready-record .cap2 {animation:key-press 1.4s 2.4s ease both}
+.ready-in-view .ready-record .on {animation:show-recording 1.4s 2.4s ease both}
+.ready-in-view .ready-paste .done {animation:show-recording .75s 3.8s ease both}
+@keyframes tray-visible {0%, 100% {opacity:1} 42% {opacity:0}}
+@keyframes tray-hidden {0%, 100% {opacity:0} 42% {opacity:1}}
+@keyframes tray-arrow {0%, 100% {transform:none} 42% {transform:translateX(31px)}}
+@keyframes tray-ring {
+  from {opacity:.18}
+  to {opacity:1}
+}
+@keyframes key-press {
+  0%, 100% {transform:none}
+  24%, 78% {transform:translateY(4px)}
+}
+@keyframes show-recording {
+  0%, 12% {opacity:0}
+  52%, 100% {opacity:1}
+}
+@media(max-width:600px) {
+  .ready-tiles {grid-template-columns:1fr}
+  .ready-tiles svg {max-width:340px}
+}
+/* 1.4: match the system's dark appearance. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme:dark;
+    --bg:#0f1013;
+    --card:#181a20;
+    --ink:#f4f1ea;
+    --mute:#b4b8c3;
+    --line:#373943;
+    --o:#ef6c3e;
+    --od:#ff9a78;
+    --o2:#512b22;
+    --t:#5fd0bf;
+    --td:#a2ebdf;
+    --t2:#163934;
+    --facts-ink:#d1f5ed;
+    --y:#ffc94d;
+  }
+
+  nav {background:#0f1013f2}
+  h1 mark {color:#ffd0bc; background:none}
+  .ico, .eyebrow, .os label, .trust, .bx, .g, .st, .rs .dot, details, .shot,
+  .is, footer .ghl, .cbtn, .wm-p, .wm-ex li, .wm-ctl button {background:var(--card)}
+  .dl, .btn {background:#ef6c3e; color:#1a0f08}
+  .dl:hover, .btn:hover {background:#ff9a78; color:#1a0f08}
+  .btn.alt {background:#5fd0bf; color:#102924; box-shadow:0 5px 0 #1d4d44}
+  .btn.alt:hover {background:#a2ebdf; color:#102924}
+  .btn.ghost {color:var(--ink)}
+  .btn.ghost:hover, .ico:hover, footer .ghl:hover, .cbtn:hover {
+    background:#353845;
+    color:var(--ink);
+  }
+  .tgtop {background:#1475a4}
+  .tgtop:hover {background:#0e6490}
+  .demo:before, .cta {background:#251c21}
+  .win, .wm-win {
+    background:var(--card);
+    border-color:var(--line);
+    box-shadow:0 8px 24px #0009;
+  }
+  .ctl, .rp, .wm-badge {background:#23252d; color:var(--ink)}
+  .wave i {background:var(--mute)}
+  .key, kbd, .wm kbd {
+    background:#2a2d36;
+    border-color:#505360;
+    color:var(--ink);
+    box-shadow:0 3px 0 #090a0b;
+  }
+  .wm-long .no ~ kbd {color:#1a0f08}
+  @keyframes wmhk {
+    0%,10%,58%,100% {transform:none; box-shadow:0 3px 0 #090a0b; background:#2a2d36; color:var(--ink)}
+    12%,55% {transform:translateY(3px); box-shadow:none; background:var(--y); color:#1a0f08}
+  }
+  @keyframes wmt1 {
+    0%,100% {transform:none; box-shadow:0 4px 0 #090a0b; background:#2a2d36; color:var(--ink)}
+    25%,65% {transform:translateY(4px); box-shadow:none; background:var(--y); color:#1a0f08}
+  }
+  @keyframes wmt2 {
+    0%,40%,52%,100% {transform:none; box-shadow:0 4px 0 #090a0b; background:#2a2d36; color:var(--ink)}
+    12%,30%,62%,84% {transform:translateY(4px); box-shadow:none; background:var(--y); color:#1a0f08}
+  }
+  .wm-m, .wm-box, .wm-b.wm-ball {background:var(--card); border-color:var(--line)}
+  .wm-tag.no {color:#ffab90}
+  .wm-c1 {--ct:#442c27}
+  .wm-c2 {--ct:#1b3a36}
+  .wm-c3 {--ct:#22374d}
+  .wm-ctl .wm-d[aria-current] {color:#1a0f08}
+  .wm-rule {background:#342915; border-color:#705823}
+  .open {background:#20232b; color:var(--ink)}
+  .open .txt p, .pt span {color:var(--mute)}
+  .pt {background:var(--card)}
+  .open .txt .btn {color:#1a0f08; border-color:#ef6c3e}
+  .open .txt .btn:hover {background:#ff9a78; color:#1a0f08}
+  .is .n, .st .n {background:#512b22; color:#ffb59f}
+  .soon, .tlist li:before {color:#1a0f08}
+  .team .lead, .tlist li, .tnote {color:#c1ddd8}
+  .rs.on .dot {background:var(--o)}
+  .road:before, .pro {border-color:var(--line)}
+  .cbtn.tg {background:#263745; color:#f4f1ea}
+  .cbtn.tg:hover {background:#324b5e}
+
+  .ready-tiles .tk, .ready-tiles .lb {fill:#f4f1ea}
+  .ready-tiles .em {fill:#b4b8c3}
+  .ready-tiles [fill="#dde7f6"] {fill:#252833}
+  .ready-tiles [fill="#f4ecea"] {fill:#30323c}
+  .ready-tiles [fill="#fff"]:not(.bars rect) {fill:#2a2d36}
+  .ready-tiles [stroke="#2b2118"], .ready-tiles [stroke="#f0e2cf"], .ready-tiles [stroke="#c8d2e2"] {stroke:#505360}
+  .ready-tiles text[fill="#2b2118"] {fill:#f4f1ea}
+  .ready-tiles .cap2 text {fill:#f4f1ea}
+  .ready-tiles .ready-paste g.done text {fill:#f4f1ea}
+  .ready-tiles .fl {fill:#735624}
+  .ready-tiles .chev path {stroke:#f4f1ea}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="60" fill="#ef6c3e"/><rect x="92" y="40" width="72" height="116" rx="36" fill="#fff"/><path d="M60 124a68 68 0 0 0 136 0" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M128 192v28" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg>Sayin</a>
+<div class="links"><a href="#how">How it works</a><a href="#usecases">Examples</a><a href="#install">Install</a><a href="#roadmap">Roadmap</a><a href="#teams">For teams</a><a href="#faq">FAQ</a></div>
+<div class="navr"><a class="ico" href="https://t.me/getsayin_bot?start=donate" target="_blank" rel="noopener" aria-label="Support the project" title="Support the project" style="color:#e0452b"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.4 1.1 4.4 2.6 1-1.5 2.4-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a class="tgtop" href="https://t.me/getsayin_bot" target="_blank" rel="noopener" title="Message us on Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg><span>Telegram</span></a><a class="en" href="index.html" lang="ru" hreflang="ru" title="Русская версия">RU</a><a class="dl" href="https://github.com/shmudivel1-hue/sayin/releases/latest/download/Sayin-Setup.exe">Download</a></div>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+<div>
+<span class="eyebrow"><i></i>Voice typing for Windows</span>
+<h1>Speak to type.<br><mark>Your data stays on your PC.</mark></h1>
+<p class="sub">Hold Right Ctrl, speak, then release. Your voice and text stay on your computer.</p>
+<div class="plat">
+<input type="radio" name="os" id="w" checked><input type="radio" name="os" id="m"><input type="radio" name="os" id="l">
+<div class="os"><label for="w">Windows</label><label for="m">macOS<small>soon</small></label><label for="l">Linux<small>soon</small></label></div>
+<div class="pane pw"><a class="btn" href="https://github.com/shmudivel1-hue/sayin/releases/latest/download/Sayin-Setup.exe">Download for Windows</a><span class="meta">Windows 10 and 11 · ~185 MB · free</span></div>
+<div class="pane pm"><a class="btn" href="https://t.me/getsayin_bot" target="_blank" rel="noopener">Get notified on Telegram</a><span class="meta">macOS is next in line</span></div>
+<div class="pane pl"><a class="btn" href="https://t.me/getsayin_bot" target="_blank" rel="noopener">Get notified on Telegram</a><span class="meta">Linux comes after macOS</span></div>
+</div>
+</div>
+
+<div class="demo" id="demo" aria-label="Dictation example">
+<p class="demo-offline"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+<path d="M17.6 30.6a9 9 0 0 1 12.8 0M12 25a17 17 0 0 1 24 0M6.3 19.3a25 25 0 0 1 35.4 0"/>
+<path d="M9 8l31 34" stroke="var(--t2)" stroke-width="8"/>
+<path d="M9 8l31 34"/>
+</g><circle cx="24" cy="37" r="2.6" fill="currentColor"/>
+</svg>
+Wi-Fi off</p>
+<div class="win">
+<div class="bar"><i></i><i></i><i></i><b>Chat with Anna</b></div>
+<div class="doc">
+<div class="ctx">Anna: When's the call?</div>
+<div class="field"><span class="demo-paste">At ten. Please send me the meeting link.</span><i class="caret"></i></div>
+</div>
+<div class="ctl"><span class="key">Right Ctrl</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="stat"><i></i>Text pasted</span></div>
+</div>
+</div>
+</header>
+
+<div class="trust">
+<a href="#code"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffefc2"/><path d="M12 9h9l4 4v14H12z" fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linejoin="round"/><path d="M15.5 17h6M15.5 21.5h6" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>Source code</b><span>request it on Telegram</span></span></a>
+<div><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#cfeee8"/><path d="M12 24h12a4.5 4.5 0 0 0 .6-9 6.5 6.5 0 0 0-12.4 1.6A3.8 3.8 0 0 0 12 24z" fill="none" stroke="#1f6b62" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 9l18 18" stroke="#1f6b62" stroke-width="3" stroke-linecap="round"/></svg><span><b>No cloud</b><span>your voice stays on your PC</span></span></div>
+<div><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#e3efff"/><text x="18" y="24" text-anchor="middle" font-family="Nunito,Segoe UI,sans-serif" font-weight="900" font-size="17" fill="#2c5a99">$0</text></svg><span><b>Free</b><span>no subscription, no account</span></span></div>
+</div>
+
+<section id="why">
+<div class="c"><h2>Why it's handy</h2><p class="lead">Everything you need for dictation, nothing you don't.</p></div>
+<div class="bento">
+<div class="bx"><div class="v"><div class="speed"><div><em>You speak</em><i></i><b>11 s</b></div><div class="f"><em>Recognition</em><i></i><b>0.9 s</b></div></div></div><h3>Fast</h3><p>11 seconds of speech takes about 0.9 s to transcribe.</p></div>
+<div class="bx"><div class="v"><svg class="lk" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#cfeee8"/><rect x="16" y="24" width="20" height="16" rx="4" fill="#2f8f83"/><path d="M20 24v-5a6 6 0 0 1 12 0v5" stroke="#2f8f83" stroke-width="4" fill="none"/></svg></div><h3>Your voice stays with you</h3><p>Works without internet. Nothing leaves your computer.</p></div>
+<div class="bx"><div class="v"><div class="mix" lang="ru">Скинь <u>pull request</u> в <u>Slack</u><s>,</s> посмотрю после обеда<s>.</s></div></div><h3>Russian and English</h3><p>Mixed in one sentence. Periods and commas included.</p></div>
+<div class="bx"><div class="v"><div class="big">8 GB<small>RAM</small></div></div><h3>On almost any PC</h3><p>8 GB of RAM is enough, no GPU needed.</p></div>
+<div class="bx"><div class="v"><div class="dict" lang="ru"><span class="x">гитхаб</span><span class="ok">GitHub</span><span class="x">джейсон</span><span class="ok">JSON</span></div></div><h3>Personal dictionary</h3><p>"Heard → written". Learns from your corrections.</p></div>
+<div class="bx"><div class="v"><div class="tray"><span class="rp"><i></i>rec 00:03</span><span class="tb a"><svg viewBox="0 0 256 256"><rect x="92" y="40" width="72" height="116" rx="36" fill="#fff"/><path d="M60 124a68 68 0 0 0 136 0" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M128 192v28" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg></span></div></div><h3>Always at hand</h3><p>The Windows app shows when you’re recording. The Windows app also has a tray icon, autostart and one-click updates.</p></div>
+</div>
+</section>
+
+<section id="usecases" aria-labelledby="usecase-title">
+<div class="c"><h2 id="usecase-title">How people use Sayin</h2></div>
+<fieldset class="usecase-picker">
+<legend class="visually-hidden">Dictation examples</legend>
+<input type="radio" name="usecase" id="usecase-1" checked aria-labelledby="usecase-label-1">
+<input type="radio" name="usecase" id="usecase-2" aria-labelledby="usecase-label-2">
+<input type="radio" name="usecase" id="usecase-3" aria-labelledby="usecase-label-3">
+<input type="radio" name="usecase" id="usecase-4" aria-labelledby="usecase-label-4">
+<input type="radio" name="usecase" id="usecase-5" aria-labelledby="usecase-label-5">
+<div class="usecase-choices">
+<label for="usecase-1" id="usecase-label-1">Message</label>
+<label for="usecase-2" id="usecase-label-2">Brainstorm</label>
+<label for="usecase-3" id="usecase-label-3">Notes</label>
+<label for="usecase-4" id="usecase-label-4">Coding</label>
+<label for="usecase-5" id="usecase-label-5">Offline</label>
+</div>
+<div class="usecase-scenes">
+<figure class="usecase-scene">
+  <div class="usecase-window">
+    <p class="usecase-app">Messenger</p>
+    <p class="usecase-text">I’ll be there in ten minutes. Start without me.</p>
+  </div>
+  <figcaption>Hold Right Ctrl and dictate your reply.</figcaption>
+</figure>
+<figure class="usecase-scene">
+  <div class="usecase-window">
+    <p class="usecase-app">AI chat</p>
+    <p class="usecase-text">Let’s keep the budget as it is.</p>
+  </div>
+  <figcaption>Tap once during recording to paste your latest thought into the chat.</figcaption>
+</figure>
+<figure class="usecase-scene">
+  <div class="usecase-window">
+    <p class="usecase-app">Document</p>
+    <p class="usecase-text">First milestone: Friday. Estimate due in the morning.</p>
+  </div>
+  <figcaption>Dictate your notes into a document, hands-free.</figcaption>
+</figure>
+<figure class="usecase-scene">
+  <div class="usecase-window">
+    <p class="usecase-app">Code editor</p>
+    <p class="usecase-text"><code>@sales.py</code> Summarize sales by month.</p>
+  </div>
+  <figcaption>Add the file in your editor and dictate the task.</figcaption>
+</figure>
+<figure class="usecase-scene">
+  <div class="usecase-window">
+    <p class="usecase-app">Document</p>
+    <p class="usecase-text">I’ll bring the plan and estimate to the meeting.</p>
+  </div>
+  <figcaption>Dictate into a document with Wi-Fi turned off.</figcaption>
+</figure>
+</div>
+</fieldset>
+</section>
+
+<section id="how">
+<div class="c"><h2>How it works</h2><p class="lead">On Windows, use Right Ctrl. To use Right Alt, Caps Lock, Scroll Lock, Pause or a key of your own (F1–F24, Insert, Menu) instead, click the app's icon by the clock in the bottom-right corner (don't see it? click the <b>^</b> arrow next to the clock).</p></div>
+<!-- hv:start -->
+<div class="hv" aria-label="Videos: how Sayin works">
+<figure><figcaption>Email with Right Ctrl <small>13 s</small></figcaption><div class="video-preview"><video controls playsinline preload="none" poster="media/sayin-howto-1-en.jpg" src="media/sayin-howto-1-en.mp4" aria-label="Email with Right Ctrl"></video><button class="video-start" type="button" aria-label="Play: Email with Right Ctrl" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button></div></figure>
+<figure><figcaption>Hands-free brainstorming <small>22 s</small></figcaption><div class="video-preview"><video controls playsinline preload="none" poster="media/sayin-howto-2-en.jpg" src="media/sayin-howto-2-en.mp4" aria-label="Hands-free brainstorming"></video><button class="video-start" type="button" aria-label="Play: Hands-free brainstorming" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button></div></figure>
+<figure><figcaption>Offline dictation and settings <small>24 s</small></figcaption><div class="video-preview"><video controls playsinline preload="none" poster="media/sayin-howto-3-en.jpg" src="media/sayin-howto-3-en.mp4" aria-label="Offline dictation and settings"></video><button class="video-start" type="button" aria-label="Play: Offline dictation and settings" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button></div></figure>
+</div>
+<script>
+document.querySelectorAll(".video-preview").forEach(function(preview) {
+  const video = preview.querySelector("video");
+  const button = preview.querySelector("button");
+  video.controls = false;
+  button.hidden = false;
+  button.addEventListener("click", function() {
+    video.controls = true;
+    button.hidden = true;
+    video.play().catch(function() { video.focus(); });
+  }, { once: true });
+});
+</script>
+<!-- hv:end -->
+<!-- wm:start -->
+<div class="wm" id="wm">
+<h3>Why two modes?</h3>
+<div class="wm-two">
+<div class="wm-p"><h4>A phrase or two? Hold the key</h4>
+<div class="wm-demo wm-hold" aria-hidden="true"><div class="wm-row"><kbd>Right Ctrl</kbd><em>hold</em><span class="wm-badge"><i></i><b></b></span></div><div class="wm-box"><span>I'll be there in ten minutes.</span><i class="wm-cur"></i></div></div>
+<p>Hold the key and it records. Let go and the text appears right where your cursor is blinking.</p></div>
+<div class="wm-p"><h4>A long conversation? Don't hold it</h4>
+<div class="wm-demo wm-long" aria-hidden="true"><div class="wm-row"><span class="wm-tag no">✕ Hold the key the whole time</span><kbd>Right Ctrl</kbd><span class="wm-bar"><i></i></span><em>10:00</em></div><div class="wm-row"><span class="wm-tag ok">✓ Turn it on once — hands free</span><kbd>Right Ctrl</kbd><kbd>Right Ctrl</kbd><span class="wm-badge"><i></i><b>00:00</b><u>непрерывная</u></span></div></div>
+<p>Hold the key through a whole conversation and your finger is stuck there — you can't do anything else on your computer. Turning recording on and off for every thought is clumsy too. Instead, turn continuous recording on once and paste it in chunks whenever you like.</p></div>
+</div>
+<details class="wm-guide">
+<summary>More about continuous dictation</summary>
+<div class="wm-walk">
+<h4>How continuous recording works</h4>
+<div class="wm-stage" data-a2="double-tap" data-a1="tap → chunk # goes to the chat" data-a0="just talk — hands off the key">
+<div class="wm-left" aria-hidden="true">
+<div class="wm-top"><kbd class="wm-key">Right Ctrl</kbd><span class="wm-act"></span><span class="wm-badge"><i></i><b class="wm-tm">00:00</b><u>непрерывная</u></span></div>
+<div class="wm-tr">
+<div class="wm-marks"><span class="wm-m" style="left:0">2×</span><span class="wm-m wm-c1" style="left:33.33%">1×</span><span class="wm-m wm-c2" style="left:66.67%">1×</span><span class="wm-m" style="left:100%">2×</span></div>
+<div class="wm-line"><div class="wm-seg wm-c1"><div class="wm-rv"><i></i></div></div><div class="wm-seg wm-c2"><div class="wm-rv"><i></i></div></div><div class="wm-seg wm-c3"><div class="wm-rv"><i></i></div></div></div>
+<div class="wm-labs"><span class="wm-c1">chunk 1</span><span class="wm-c2">chunk 2</span><span class="wm-c3">chunk 3</span></div>
+<div class="wm-all">the whole recording as one block</div>
+</div>
+</div>
+<div class="wm-win" aria-hidden="true">
+<div class="wm-wt"><i></i><i></i><i></i><span>Chat with an AI assistant</span></div>
+<div class="wm-msgs">
+<div class="wm-b wm-c1"><small>chunk 1</small>I'm on a call with our contractor about the timeline and the budget.</div>
+<div class="wm-b wm-c2"><small>chunk 2</small>He wants to push the deadline back two weeks.</div>
+<div class="wm-b wm-ball"><small>the whole recording as one block</small><span class="wm-c1">I'm on a call with our contractor about the timeline and the budget.</span> <span class="wm-c2">He wants to push the deadline back two weeks.</span> <span class="wm-c3">We agreed phase one is due Friday.</span></div>
+<div class="wm-in"><i class="wm-cur"></i></div>
+</div>
+</div>
+<div class="wm-fly"></div>
+</div>
+<p class="wm-cap" aria-live="off"></p>
+<div class="wm-ctl" role="group" aria-label="Walkthrough steps" data-step="Step # of 7" data-pause="Pause" data-play="Play"><span class="wm-gap"></span><button type="button" class="wm-pp">Pause</button><button type="button" class="wm-re">↻ Replay</button></div>
+<ol class="wm-list">
+<li><b>Double-tap.</b> Recording turns on and keeps running on its own — no need to hold the key. The badge in the corner reads «непрерывная» (Russian for “continuous”).</li>
+<li><b>Talk.</b> Everything you say goes into chunk 1.</li>
+<li><b>Tap once.</b> Chunk 1 — everything you've said since recording started — is pasted where your cursor is blinking. Recording keeps going and the timer restarts.</li>
+<li><b>Keep talking.</b> You don't have to mark where a chunk begins: the next one has already started.</li>
+<li><b>Tap once.</b> Chunk 2 is pasted — only what you've said since your last tap.</li>
+<li><b>Talk some more.</b> No need to send the last chunk separately — it goes into the final block.</li>
+<li><b>Double-tap to stop.</b> Recording turns off and the entire recording is pasted as one block: chunks 1, 2, and 3, in order.</li>
+</ol>
+</div>
+</details>
+<p class="wm-rule">A chunk is everything you've said since your last tap. You don't need to mark where it begins: recording is already running — just tap when the chunk is done.</p>
+<div class="wm-ex"><h4>Example: a call with an AI assistant open</h4><ul><li><b>Before the call</b> Put your cursor in the AI chat, double-tap and describe what the call is about. Tap once, and your description lands in the chat.</li><li><b>During the call</b> Want a hint? Tap once: everything you've said since your last tap is pasted into the chat. Recording keeps going. Keep your cursor in the AI chat.</li><li><b>At the end</b> Double-tap: recording stops and the entire recording is pasted as one block.</li></ul></div>
+</div>
+<!-- wm:end -->
+<div class="how">
+<div class="g"><span class="num">1</span><div class="ks"><kbd>Right Ctrl</kbd><em>hold</em></div><h3>Hold and speak</h3><p>Hold Right Ctrl and speak. Let go and the text is typed where your cursor is.</p></div>
+<div class="g"><span class="num">2</span><div class="ks"><kbd>Right Ctrl</kbd><kbd>Right Ctrl</kbd></div><h3>Double-tap — continuous recording</h3><p>Two quick taps and recording runs hands-free. The badge says «непрерывная» (continuous).</p></div>
+<div class="g"><span class="num">3</span><div class="ks"><kbd>Right Ctrl</kbd></div><h3>One tap — paste what you've said</h3><p>While continuous recording is on, a short tap pastes what you've said since the last tap. Recording continues and the timer restarts.</p></div>
+<div class="g"><span class="num">4</span><div class="ks"><kbd>Right Ctrl</kbd><kbd>Right Ctrl</kbd></div><h3>Double-tap again — stop</h3><p>Recording stops and the full text of the recording is pasted as one block, with all the chunks in order.</p></div>
+<div class="g"><span class="num">5</span><div class="ks"><kbd>Right Ctrl</kbd><em>short</em></div><h3>Accidental tap — nothing happens</h3><p>A single short tap when you're not recording does nothing: nothing is recorded or pasted.</p></div>
+<div class="g"><span class="num">6</span><div class="ks"><kbd>Right Ctrl</kbd><em>+</em><kbd>C</kbd></div><h3>With another key — works as usual</h3><p>Right Ctrl + C, + V and other shortcuts work as usual, and nothing is recorded.</p></div>
+</div>
+<p class="keynote"><b>Text is pasted wherever your cursor is blinking</b> when the text comes in, so put the cursor there first and leave it there until the text appears. Sayin only types what you say: if you say something like “add this word to the dictionary,” it won't do it — it'll just type those words.</p>
+<p class="keynote">On Windows, a badge with a red dot and live volume bars appears in the bottom-right corner while you record. Release the key and it shows “recognizing”, then “done”. The tray icon stays yellow. The Linux preview doesn’t have a recording badge or tray icon yet. Sayin adds punctuation and capitals automatically. On Windows, you can turn on Enter after paste in the tray menu.</p>
+<div class="howx">
+<figure class="shot"><div class="indicator-example" aria-hidden="true"><span class="recording-indicator"><span class="dot"></span><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></span></div><figcaption>Hold the key</figcaption></figure>
+<figure class="shot"><div class="indicator-example" aria-hidden="true"><span class="recording-indicator"><span class="dot"></span><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><time>00:01</time><span class="mode">continuous</span></span></div><figcaption>Continuous recording</figcaption></figure>
+</div>
+<div class="facts">
+<p>The GigaAM v4 model runs right on your computer</p>
+<p>Nothing is sent over the internet</p>
+<p>Russian and English mixed, punctuation added for you</p>
+<p>A personal dictionary learns from your corrections</p>
+<p>Recording badge on Windows</p>
+<p>Tray icon, autostart and one-click updates on Windows</p>
+</div>
+</section>
+
+<section id="open">
+<div class="open">
+<div class="txt">
+<h2>Why we're making this</h2>
+<p>Talking is easier than typing. But voice typing usually means a subscription, an internet connection, and your recordings ending up on someone else's server.</p>
+<p>We want good voice typing for everyone: <b>private, offline, free and fast</b> — even on an old laptop.</p>
+</div>
+<div class="pts">
+<div class="pt"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#2f8f83"/><rect x="11" y="17" width="14" height="11" rx="3" fill="#fff"/><path d="M14 17v-3.5a4 4 0 0 1 8 0V17" stroke="#fff" stroke-width="3" fill="none"/></svg><div><b>Your voice stays with you</b><span>The GigaAM v4 model runs right on your computer. Your voice and text are never sent anywhere — the app only goes online to check for updates.</span></div></div>
+<div class="pt"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ef6c3e"/><path d="M14 12l-6 6 6 6M22 12l6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Source access</b><span>Request access to the source code through our Telegram bot.</span></div></div>
+<div class="pt"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffc94d"/><path d="M12 9h9l4 4v14H12z" fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linejoin="round"/><path d="M15.5 17h6M15.5 21.5h6" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>MIT license</b><span>The Windows installer includes the license text.</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="install">
+<div class="c"><h2>Install, step by step</h2><p class="lead">About two minutes, no admin rights needed. The installer is in Russian — the screenshots show where to click.</p></div>
+<div class="isteps">
+<div class="is"><div class="tx"><div class="n">1</div><h3>Download the installer</h3><p>The file is <b>Sayin-Setup.exe</b>, about 185 MB. If the browser asks whether to keep the file, choose <b>Keep</b>.</p><a class="btn" href="https://github.com/shmudivel1-hue/sayin/releases/latest/download/Sayin-Setup.exe">Download for Windows</a></div><div></div></div>
+<div class="is"><div class="tx"><div class="n">2</div><h3>Blue window — click “More info”</h3><p>Open the downloaded file. Windows shows a blue <b>“Windows protected your PC”</b> window because this free app doesn't have a paid code-signing certificate yet. That's fine — click <b>More info</b>.</p></div><div><div class="ss" role="img" aria-label="Windows protected your PC"><span class="x">✕</span><div class="in"><h4>Windows protected your PC</h4><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p><p><span class="lnk hl">More info</span></p></div><div class="bar"><span class="b">Don't run</span></div></div></div></div>
+<div class="is"><div class="tx"><div class="n">3</div><h3>Click “Run anyway”</h3><p>A <b>Run anyway</b> button appears at the bottom — click it. If you get “Open File – Security Warning” instead of the blue window, click <b>Run</b>.</p></div><div><div class="ss" role="img" aria-label="Windows protected your PC"><span class="x">✕</span><div class="in"><h4>Windows protected your PC</h4><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p><p class="kv">App: Sayin-Setup.exe</p><p class="kv">Publisher: Unknown publisher</p></div><div class="bar"><span class="b hl">Run anyway</span><span class="b">Don't run</span></div></div></div></div>
+<div class="is"><div class="tx"><div class="n">4</div><h3>Accept the license</h3><p>Check <b>«Я принимаю условия соглашения»</b> (I accept the agreement — it's the MIT license) and click <b>«Далее»</b> (Next). Installation starts right away.</p></div><div><a class="install-shot" href="img/install-3-license.png" target="_blank" rel="noopener"><img src="img/install-3-license.png" alt="License page of the installer" loading="lazy"><span>View full-size screenshot</span></a></div></div>
+<div class="is"><div class="tx"><div class="n">5</div><h3>Wait about a minute</h3><p>The app installs for your account only, so you won't see the “Do you want to allow this app to make changes to your device?” prompt.</p></div><div><a class="install-shot" href="img/install-4-progress.png" target="_blank" rel="noopener"><img src="img/install-4-progress.png" alt="Installing" loading="lazy"><span>View full-size screenshot</span></a></div></div>
+<div class="is"><div class="tx"><div class="n">6</div><h3>Click «Завершить» (Finish)</h3><p>The <b>«Запустить Sayin»</b> (Launch Sayin) box is already checked — just click <b>«Завершить»</b> (Finish). From now on the app starts automatically when you sign in to Windows.</p></div><div><a class="install-shot" href="img/install-5-finish.png" target="_blank" rel="noopener"><img src="img/install-5-finish.png" alt="Last step of the installer" loading="lazy"><span>View full-size screenshot</span></a></div></div>
+<div class="is is-ready" id="install-ready">
+<div class="tx"><div class="n">7</div><h3>You're ready to talk</h3></div>
+<svg class="visually-hidden" aria-hidden="true"><defs><symbol id="sayin-tray-icon" viewBox="0 0 16 16"><rect width="16" height="16" rx="3.2" fill="#ffc94d"/><g fill="#2b2118"><rect x="2.3" y="6.3" width="1.5" height="3.4" rx=".7"/><rect x="4.8" y="4.2" width="1.5" height="7.6" rx=".7"/><rect x="7.3" y="6.3" width="1.5" height="3.4" rx=".7"/><path d="M10.2 3.4h3.5v1.2h-1.15v6.8h1.15v1.2h-3.5v-1.2h1.15V4.6H10.2z"/></g></symbol></defs></svg>
+<div class="ready-tiles">
+  <figure>
+  <svg class="ready-tray" viewBox="0 0 200 134" role="img" aria-label="Yellow icon by the clock or under the arrow">
+  <rect width="200" height="134" fill="#dde7f6"/>
+  <rect y="88" width="200" height="46" fill="#f4ecea"/><rect y="88" width="200" height="1" fill="#fff"/>
+  <g class="tk" text-anchor="end"><text x="193" y="106">9:22</text></g>
+  <text class="tk" x="117" y="114" text-anchor="middle">ENG</text>
+  <g class="chev"><path d="M38 113l6-6 6 6" stroke="#2b2118" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="sa">
+  <text class="lb" x="100" y="24" text-anchor="middle">icon by the clock</text>
+  <use href="#sayin-tray-icon" x="62" y="97" width="26" height="26"/>
+  <circle class="ring" cx="75" cy="110" r="20"/>
+  <path class="bob" d="M75 50v24m-7-8l7 8 7-8" stroke="#ef6c3e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="sb">
+  <text class="lb" x="100" y="16" text-anchor="middle">hidden? click ^</text>
+  <rect x="24" y="26" width="104" height="48" rx="9" fill="#fff" stroke="#c8d2e2" stroke-width="1.5"/>
+  <rect x="36" y="41" width="18" height="18" rx="5" fill="#c9d1de"/><rect x="62" y="41" width="18" height="18" rx="9" fill="#c9d1de"/>
+  <use href="#sayin-tray-icon" x="90" y="38" width="24" height="24"/>
+  <circle class="ring" cx="102" cy="50" r="18"/>
+  <circle class="ring" cx="75" cy="110" r="13"/>
+  </g>
+  </svg>
+  <figcaption>Найдите жёлтый icon by the clock (или под ^)</figcaption>
+  </figure>
+
+  <figure>
+  <svg class="ready-record" viewBox="0 0 200 134" role="img" aria-label="Right Ctrl is held down and Sayin is recording">
+  <g class="on">
+  <path d="M34 42l-8 14 20-12z" fill="#fff" stroke="#f0e2cf" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="10" y="10" width="180" height="34" rx="11" fill="#fff" stroke="#f0e2cf" stroke-width="2"/>
+  <rect x="27" y="40" width="18" height="3" fill="#fff"/>
+  <text class="lb" x="22" y="31.5" textLength="154" lengthAdjust="spacingAndGlyphs">“I’ll be there in ten minutes”</text>
+  </g>
+  <rect x="12" y="76" width="106" height="38" rx="10" fill="#2b2118"/>
+  <g class="cap2"><rect x="12" y="72" width="106" height="38" rx="10" fill="#fff" stroke="#2b2118" stroke-width="2"/><text x="65" y="96" text-anchor="middle" font-size="13.5" font-weight="900" fill="#2b2118">Right Ctrl</text></g>
+  <text class="em on" x="65" y="127.5" text-anchor="middle">hold</text>
+  <g class="on">
+  <rect x="128" y="76" width="62" height="32" rx="9" fill="#35383e"/>
+  <circle class="bl" cx="141" cy="92" r="4" fill="#d94549"/>
+  <g class="bars"><rect x="150" y="85" width="3" height="14" rx="1.5"/><rect x="157" y="85" width="3" height="14" rx="1.5"/><rect x="164" y="85" width="3" height="14" rx="1.5"/><rect x="171" y="85" width="3" height="14" rx="1.5"/><rect x="178" y="85" width="3" height="14" rx="1.5"/></g>
+  </g>
+  </svg>
+  <figcaption>Hold Right Ctrl and say a sentence</figcaption>
+  </figure>
+
+  <figure>
+  <svg class="ready-paste" viewBox="0 0 200 134" role="img" aria-label="The key is released and text appears at the cursor">
+  <rect x="10" y="12" width="180" height="50" rx="11" fill="#fff" stroke="#f0e2cf" stroke-width="2"/>
+  <rect class="fl" x="18" y="25" width="162" height="24" rx="6" fill="#ffc94d"/>
+  <rect class="c0" x="22" y="28" width="2" height="18" rx="1" fill="#ef6c3e"/>
+  <g class="done"><text x="22" y="42" font-size="12" font-weight="800" fill="#2b2118" textLength="150" lengthAdjust="spacingAndGlyphs">I’ll be there in ten minutes.</text><rect class="bl" x="176" y="28" width="2" height="18" rx="1" fill="#ef6c3e"/></g>
+  <rect x="12" y="86" width="86" height="30" rx="9" fill="#2b2118"/>
+  <g class="cap2"><rect x="12" y="82" width="86" height="30" rx="9" fill="#fff" stroke="#2b2118" stroke-width="2"/><text x="55" y="101.5" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b2118">Right Ctrl</text></g>
+  <text class="em done" x="55" y="127.5" text-anchor="middle">release</text>
+  <rect x="108" y="84" width="82" height="32" rx="9" fill="#35383e"/>
+  <g class="rec"><circle cx="126" cy="100" r="4" fill="#d94549"/><g class="bars"><rect x="138" y="93" width="3" height="14" rx="1.5"/><rect x="146" y="93" width="3" height="14" rx="1.5"/><rect x="154" y="93" width="3" height="14" rx="1.5"/><rect x="162" y="93" width="3" height="14" rx="1.5"/><rect x="170" y="93" width="3" height="14" rx="1.5"/></g></g>
+  <g class="done"><path d="M120 100l5 5 10-11" stroke="#ffc94d" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="143" y="104.5" font-size="12" font-weight="800" fill="#fff">done</text></g>
+  </svg>
+  <figcaption>Release the key to paste at the cursor</figcaption>
+  </figure>
+</div>
+<details class="ready-help">
+  <summary>Don't see any text?</summary>
+  <p>Go to Settings → Privacy &amp; security → Microphone and allow desktop apps to access your microphone.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="roadmap">
+<div class="c"><h2>What's next</h2><p class="lead">Windows first, then macOS and Linux.</p></div>
+<div class="road">
+<div class="rs on"><div class="dot"><svg width="34" viewBox="0 0 24 24"><path fill="#fff" d="M3 5l8-1v8H3zM12 4l9-1v9h-9zM3 13h8v8l-8-1zM12 13h9v9l-9-1z"/></svg></div><div><h3>Windows</h3><p>Available now</p></div></div>
+<div class="rs"><div class="dot"><svg width="30" viewBox="0 0 24 24"><path fill="#c9b69c" d="M16.5 3c.2 1.4-.4 2.7-1.2 3.6-.9.9-2.1 1.5-3.2 1.4-.2-1.3.4-2.7 1.2-3.5.9-1 2.3-1.5 3.2-1.5zM20 17.3c-.5 1.2-.8 1.7-1.4 2.7-.9 1.4-2.2 3-3.8 3-1.4 0-1.8-.9-3.6-.9-1.9 0-2.3.9-3.7.9-1.6 0-2.8-1.5-3.7-2.9-2.5-3.9-2.8-8.4-1.2-10.8 1.1-1.7 2.9-2.7 4.6-2.7 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.2 8.5z"/></svg></div><div><h3>macOS</h3><p>Up next</p></div></div>
+<div class="rs"><div class="dot"><svg width="40" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="7" ry="8" fill="#9c8a74"/><ellipse cx="12" cy="15.5" rx="4.5" ry="5.5" fill="#fff6ea"/><circle cx="10" cy="8" r="1.2" fill="#fff"/><circle cx="14" cy="8" r="1.2" fill="#fff"/><path d="M10 11h4l-2 2z" fill="#ffc94d"/></svg></div><div><h3>Linux</h3><p>After macOS</p></div></div>
+</div>
+</section>
+
+<section id="pro">
+<div class="pro">
+<div><h2>Pro<span class="soon">soon</span></h2><p>The free version stays free. Pro is for people who need more.</p></div>
+<ul><li><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffd9c4"/><path d="M11 17a7 7 0 0 1 12.5-4.3M25 19a7 7 0 0 1-12.5 4.3" stroke="#ef6c3e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24.5 9v4.5H20M11.5 27v-4.5H16" stroke="#ef6c3e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Your dictionary synced across all your PCs</li><li><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#cfeee8"/><path d="M10 20v-2a8 8 0 0 1 16 0v2" stroke="#2f8f83" stroke-width="3" fill="none"/><rect x="8" y="19" width="6" height="9" rx="3" fill="#2f8f83"/><rect x="22" y="19" width="6" height="9" rx="3" fill="#2f8f83"/></svg>Meeting and call mode: a transcript of the whole conversation</li><li><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#e3efff"/><path d="M14 12l-6 6 6 6M22 12l6 6-6 6" stroke="#3b6fb6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Integration with Claude Code and Cursor</li></ul>
+<div class="pact"><a class="btn ghost" href="https://t.me/getsayin_bot?start=pro" target="_blank" rel="noopener">I want Pro</a><span>We'll build it once 50 people ask</span></div>
+</div>
+</section>
+
+<section id="teams">
+<div class="team">
+<div><h2>For teams</h2><p class="lead">Sayin can run across your whole team, and audio never leaves your network.</p>
+<ul class="tlist"><li><b>Deployed inside your network</b>No audio leaves the company network.</li><li><b>We build a shared team dictionary</b>Your terms, product names and people’s names.</li><li><b>Install and support</b>We set it up on every PC and help when something goes wrong.</li><li><b>Works with your tools</b>Text lands right where your team works.</li></ul></div>
+<div class="tact"><svg viewBox="0 0 170 160" aria-hidden="true"><circle cx="85" cy="82" r="74" fill="#fff6ea"/><rect x="46" y="28" width="78" height="104" rx="14" fill="#2b2118"/><g fill="#463a2f"><rect x="56" y="40" width="58" height="22" rx="6"/><rect x="56" y="69" width="58" height="22" rx="6"/><rect x="56" y="98" width="58" height="22" rx="6"/></g><circle cx="67" cy="51" r="4" fill="#ef6c3e"/><circle cx="67" cy="80" r="4" fill="#2f8f83"/><circle cx="67" cy="109" r="4" fill="#ffc94d"/><g stroke="#7a6a5c" stroke-width="3" stroke-linecap="round"><path d="M80 51h24M80 80h18M80 109h22"/></g><circle cx="126" cy="122" r="25" fill="#2f8f83" stroke="#cfeee8" stroke-width="5"/><rect x="115" y="119" width="22" height="16" rx="4" fill="#fff"/><path d="M119 119v-5a7 7 0 0 1 14 0v5" stroke="#fff" stroke-width="4" fill="none"/></svg><a class="btn alt" href="https://t.me/getsayin_bot?start=b2b" target="_blank" rel="noopener">Discuss a pilot</a><span class="tnote">Our first pilot customer gets special terms.</span></div>
+</div>
+</section>
+
+<section id="faq">
+<div class="c"><h2>Questions</h2></div>
+<div class="faq">
+<details open><summary>Do I need an internet connection?</summary><p>No. The GigaAM v4 model does all the recognition right on your computer.</p></details>
+<details><summary>Which languages does it understand?</summary><p>Russian and English, even mixed together. Punctuation is added automatically.</p></details>
+<details><summary>Will it run on my computer?</summary><p>You need Windows 10 or 11 and 8 GB of RAM. No GPU required.</p></details>
+<details><summary>In continuous mode, what does a single tap paste?</summary><p>Everything you've said since your last tap (or since recording started). You don't need to mark where a chunk begins: recording is already running, so just tap when the chunk is done.</p></details>
+<details><summary>Can I send just a part from the middle?</summary><p>A tap always pastes everything since your last tap. To get a middle part on its own, tap right before it (that pastes what came before) and again right after it.</p></details>
+<details><summary>Is it an AI assistant? Will it follow voice commands?</summary><p>No. It only transcribes: whatever you say, it types. If you want to talk to an AI, put your cursor in the AI chat and dictate there.</p></details>
+<details><summary>Can I use a different key, like Space or Q?</summary><p>Not Space or letters: they would scramble your text when you type fast. You can assign your own key: icon menu → «Клавиша» (Key) → «Назначить клавишу…» (Assign key…), then press F1–F24, Insert or Menu. The five earlier options are still there.</p></details>
+<details><summary>Is there a phone version?</summary><p>Not yet. Right now it's Windows 10 and 11. Next, in this order: macOS, Linux, then iPhone and Android — recognizing speech right on the device, without the internet.</p></details>
+<details><summary>What does the speech recognition run on?</summary><p>The open GigaAM v4 model from Sber. It runs right on your computer's CPU, with no internet and no GPU needed.</p></details>
+<details><summary>How much does it cost?</summary><p>Nothing. Sayin for Windows is free. For companies we offer more: we can deploy it inside your network, build a shared team dictionary and connect it to your tools.</p></details>
+</div>
+</section>
+
+<section>
+<div class="cta"><h2>Say your first sentence</h2><p>Windows 10 and 11 · ~185 MB · free</p><a class="btn" href="https://github.com/shmudivel1-hue/sayin/releases/latest/download/Sayin-Setup.exe">Download for Windows</a></div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Get in touch</h2>
+<p>Got a question, bug or idea? Message us on Telegram.</p>
+<div class="cbtns"><a class="cbtn tg" href="https://t.me/getsayin_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4zM8.9 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-1.6-4.9z"/></svg>Message us on Telegram</a><a class="cbtn heart" href="https://t.me/getsayin_bot?start=donate" target="_blank" rel="noopener" title="The bot asks for the amount and how you'd like to pay (Kaspi, Alipay, crypto), then sends the details privately."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.4 1.1 4.4 2.6 1-1.5 2.4-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>Support the project</a></div>
+</section>
+</div>
+
+<footer><div class="foss" id="code"><span><b>Sayin source code.</b> To request access, message the bot with your GitHub username.</span><a class="ghl" href="https://t.me/getsayin_bot?start=c-site-github-access-en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Request access</a></div><div class="wrap"><span>© 2026 Sayin</span><span>Windows now · macOS and Linux soon</span><div><a href="https://t.me/getsayin_bot" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/getsayin_bot?start=c-site-github-access-en" target="_blank" rel="noopener">Source access</a><a href="index.html" lang="ru" hreflang="ru">Русский</a></div></div></footer>
+
+<script>
+(() => {
+  const step = document.querySelector('.is-ready');
+  if (!step || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      step.classList.add('ready-in-view');
+      observer.disconnect();
+    }
+  }, { threshold: 0.2 });
+  observer.observe(step);
+})();
+</script>
+<!-- wm:js:start -->
+<script>
+(function(){
+var root=document.getElementById('wm');
+if(!root||!root.animate||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+function all(s){return [].slice.call(root.querySelectorAll(s))}
+var stage=root.querySelector('.wm-stage'),walk=root.querySelector('.wm-walk'),key=root.querySelector('.wm-key'),act=root.querySelector('.wm-act'),
+tm=root.querySelector('.wm-tm'),cap=root.querySelector('.wm-cap'),ctl=root.querySelector('.wm-ctl'),pp=root.querySelector('.wm-pp'),
+ghost=root.querySelector('.wm-fly'),line=root.querySelector('.wm-line'),allLab=root.querySelector('.wm-all'),
+segs=all('.wm-seg'),labs=all('.wm-labs span'),marks=all('.wm-m'),bubs=all('.wm-b'),
+caps=all('.wm-list li').map(function(li){return li.innerHTML}),
+D=[1900,2400,2600,2300,2600,2300,3700],N=D.length,step=1,el=0,tms=0,userP=false,hov=false,foc=false,vis=false,started=false,dots=[];
+for(var i=N;i>=1;i--){(function(n){var b=document.createElement('button');b.type='button';b.className='wm-d';b.textContent=n;
+b.setAttribute('aria-label',ctl.getAttribute('data-step').replace('#',n));
+b.addEventListener('click',function(){cap.setAttribute('aria-live','polite');setP(true);show(n,true)});ctl.insertBefore(b,ctl.firstChild);dots[n-1]=b})(i)}
+function setP(p){userP=p;pp.textContent=ctl.getAttribute(p?'data-play':'data-pause')}
+function fmt(ms){var s=Math.floor(ms/1000*11);return '0'+Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function tap(c){key.classList.remove('t1','t2');void key.offsetWidth;key.classList.add(c)}
+function fly(src,dst,cls){var s=stage.getBoundingClientRect(),a=src.getBoundingClientRect(),b=dst.getBoundingClientRect(),
+x0=a.left-s.left+a.width/2-28,y0=a.top-s.top+a.height/2-10,x1=b.left-s.left+b.width/2-28,y1=b.top-s.top+b.height/2-10,
+p0='translate('+x0+'px,'+y0+'px)',p1='translate('+x1+'px,'+y1+'px)';
+ghost.className='wm-fly '+cls;
+ghost.animate([{transform:p0+' scale(.5)',opacity:0},{transform:p0,opacity:1,offset:.2},{transform:p1,opacity:1,offset:.85},{transform:p1+' scale(1.5)',opacity:0}],{duration:850,delay:300,easing:'ease-in-out'})}
+function show(n,anim){
+step=n;el=0;tms=n%2?0:D[n-2];
+stage.classList.toggle('wm-rec',n<N);
+tm.textContent=fmt(tms);
+act.textContent=stage.getAttribute(n===1||n===N?'data-a2':n%2?'data-a1':'data-a0').replace('#',(n-1)/2);
+segs.forEach(function(s,i){var rv=s.firstChild,g=2*i+2;rv.style.transition=anim&&n===g?'clip-path '+D[n-1]+'ms linear':'none';
+if(anim&&n===g){s.classList.remove('on');void rv.offsetWidth}
+s.classList.toggle('on',n>=g);labs[i].classList.toggle('on',n>=g);s.classList.remove('hit')});
+marks.forEach(function(m,i){m.classList.toggle('on',n>=2*i+1)});
+bubs.forEach(function(b,i){var g=2*i+3;b.style.transitionDelay=anim&&n===g?'.9s':'0s';b.classList.toggle('on',n>=g)});
+allLab.classList.toggle('on',n===N);
+dots.forEach(function(d,i){if(i===n-1)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});
+cap.innerHTML=caps[n-1];
+key.classList.remove('t1','t2');
+if(anim&&n%2){tap(n===1||n===N?'t2':'t1');
+if(n>1){var k=(n-3)/2;void segs[0].offsetWidth;(n===N?segs:[segs[k]]).forEach(function(s){s.classList.add('hit')});
+fly(n===N?line:segs[k],bubs[k],n===N?'wm-fa':'wm-c'+(k+1))}}
+}
+pp.addEventListener('click',function(){setP(!userP);if(!userP){hov=false;foc=false;cap.setAttribute('aria-live','off')}});
+root.querySelector('.wm-re').addEventListener('click',function(){setP(false);hov=false;foc=false;cap.setAttribute('aria-live','off');show(1,true)});
+stage.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hov=true});
+stage.addEventListener('pointerleave',function(){hov=false});
+root.classList.add('wm-on');show(1,false);
+function seen(v){vis=v;if(v&&!started){started=true;show(1,true)}}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){seen(es[es.length-1].isIntersecting)},{threshold:.3}).observe(stage)}else seen(true);
+setInterval(function(){if(userP||hov||foc||!vis)return;el+=100;if(step<N){tms+=100;tm.textContent=fmt(tms)}
+if(el>=D[step-1])show(step%N+1,true)},100);
+})();
+</script>
+<!-- wm:js:end -->
+<!-- sayin-analytics:start — paste right before </body> in index.html and en.html (same snippet, it reads <html lang>) -->
+<script>
+(function(){
+var B="https://p50bot.taild98f9b.ts.net/sayin-ev/p",L=(document.documentElement.lang||"").indexOf("en")===0?"en":"ru";
+var q=location.search,m=q.match(/[?&]utm_id=([A-Za-z0-9_-]{1,62})/),s=q.match(/[?&]utm_source=([A-Za-z0-9_-]{1,40})/);
+var U=m?m[1]:(s?s[1]:""),R="",D=/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)?"m":"d";
+try{R=document.referrer?new URL(document.referrer).hostname.toLowerCase():""}catch(x){}
+if(R===location.hostname)R="";
+function hit(e,k){var i=new Image();i.src=B+"?e="+e+"&u="+encodeURIComponent(U)+"&l="+L+"&k="+encodeURIComponent(k||"")+"&r="+encodeURIComponent(R)+"&d="+D+"&n="+Math.random().toString(36).slice(2,8)}
+hit("view");
+var done={};
+addEventListener("scroll",function(){var h=document.documentElement,p=(h.scrollTop+innerHeight)/h.scrollHeight;
+if(p>=.5&&!done.a){done.a=1;hit("scroll50")}if(p>=.9&&!done.b){done.b=1;hit("scroll90")}},{passive:true});
+var secs=0;setInterval(function(){if(document.hidden)return;secs++;if(secs===10||secs===30||secs===60||secs===180)hit("t"+secs)},1000);
+document.addEventListener("click",function(ev){
+var a=ev.target&&ev.target.closest?ev.target.closest("a"):null;if(!a)return;
+var h=a.getAttribute("href")||"",k=(a.getAttribute("data-k")||a.className||"").split(" ")[0].replace(/[^A-Za-z0-9_-]/g,"").slice(0,24),e="";
+if(/\/(?:downloads|releases\/latest\/download)\/Sayin-Setup\.exe(?:$|[?#])/.test(h))e="dl";
+else if(/\?start=c-site-github-access-(ru|en)$/.test(h))e="gh";
+else if(/t\.me\//.test(h))e=/start=pro/.test(h)?"pro":/start=b2b/.test(h)?"b2b":/start=donate/.test(h)?"donate":"bot";
+else if(h.charAt(0)==="#"){e="nav";k=h.slice(1).replace(/[^A-Za-z0-9_-]/g,"").slice(0,24)}
+else if(/en\.html|index\.html/.test(h))e="lang";
+if(e)hit(e,k)},true);
+})();
+</script>
+<!-- sayin-analytics:end -->
+</body>
+</html>
